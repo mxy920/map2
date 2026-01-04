@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<include file="Public:header" />
+	<script type="text/javascript" src="__PUBLIC__/js/My97DatePicker/WdatePicker.js"></script>
+	<style>
+		.pad_510{padding:5px 10px;}
+	</style>
+</head>
+<div  class="x-body">
+
+	<div style="float:right;">
+	<!-- 	<form action="{:U('index')}" id="fms">
+			<input name="cid" value="{$_GET['cid']}" type="hidden" />
+			<input lay-verify="required"  name="key" id="key" placeholder="输入订单号" class="layui-input" style="width:200px;float: left;" />
+			<input type="submit" id="search_click" value="搜索" class="layui-btn" style="float: left;" />
+			<div style="clear: both;"></div>
+		</form> -->
+		<script>
+			$('#search_click').click(function(){
+				if($('#key').val()==''){
+					alert('请输入关键词');
+					$('#key').focus();
+					return false;
+				}
+			});
+		</script>
+	</div>
+	<div style="clear: both;"></div>
+	<div class="f_14 fl mt_10">
+		<!-- 当日产生佣金：{$bonus_today}元，系统总产生佣金：{$bonus_all}元 -->
+	</div>
+
+	<div class="fl">
+		<form id="fm_s" action="{:U('index',['type'=>$_GET['key']])}">
+			<input id="start_time" value="{$_GET['start_time']}" autocomplete="off" name="start_time" onClick="WdatePicker({dateFmt:'yyyy-MM-dd'});" 
+				class="layui-input" style="width:100px;display: inline-block;" placeholder="开始时间" />
+			<input id="end_time" value="{$_GET['end_time']}" autocomplete="off" name="end_time" onClick="WdatePicker({dateFmt:'yyyy-MM-dd'});" 
+				class="layui-input" style="width:100px;display: inline-block;" placeholder="结束时间" />
+			<input lay-verify="required"  name="key" id="key" placeholder="用户名" autocomplete="off" value="{$_GET['key']}" 
+				class="layui-input" style="width:200px;display: inline-block;" />
+			<input type="submit" class="layui-btn" value="查询" />
+		</form>
+	</div>
+
+
+<!-- 	<div class=" mt_10 fl ml_20 " id="nav_bar">
+		<a href="{:U('index')}" class="f_14 clr_6" <if condition="$_GET['type'] eq ''">style="color:red;"</if>>全部</a> &nbsp;
+		<a href="{:U('index', ['type'=>'zs', 'start_time'=>$_GET['start_time'], 'end_time'=>$_GET['end_time'], 'key'=>$_GET['key']])}"  
+			class="f_14 clr_6" <if condition="$_GET['type'] eq 'zs'">style="color:red;"</if>>个人释放</a> &nbsp;
+		<a href="{:U('index', ['type'=>'js', 'start_time'=>$_GET['start_time'], 'end_time'=>$_GET['end_time'], 'key'=>$_GET['key']])}"  
+			 class="f_14 clr_6" <if condition="$_GET['type'] eq 'js'">style="color:red;"</if>>等级释放</a> &nbsp;
+		<a href="{:U('index',['type'=>'wy', 'start_time'=>$_GET['start_time'], 'end_time'=>$_GET['end_time'], 'key'=>$_GET['key']])}"  
+			class="f_14 clr_6" <if condition="$_GET['type'] eq 'wy'">style="color:red;"</if>>喂养</a> &nbsp;
+		<a href="{:U('index', ['type'=>'jz', 'start_time'=>$_GET['start_time'], 'end_time'=>$_GET['end_time'], 'key'=>$_GET['key']])}"  
+			class="f_14 clr_6" <if condition="$_GET['type'] eq 'jz'">style="color:red;"</if>>捐助</a> &nbsp;
+		<a href="{:U('index',['type'=>'zc', 'start_time'=>$_GET['start_time'], 'end_time'=>$_GET['end_time'], 'key'=>$_GET['key']])}" 
+			 class="f_14 clr_6" <if condition="$_GET['type'] eq 'zc'">style="color:red;"</if>>众筹</a> &nbsp;
+	</div>
+ -->
+
+	<div class="cls"></div>
+
+<!-- 	<div class=" mt_10 ">
+		<span class="bg_b pad_510 clr_f rad_5 f_14">L1用户：{$L1}</span>
+		<span class="bg_b pad_510 clr_f rad_5 f_14">L2用户：{$L2}</span>
+		<span class="bg_b pad_510 clr_f rad_5 f_14">L3用户：{$L3}</span>
+		<span class="bg_b pad_510 clr_f rad_5 f_14">L4用户：{$L4}</span>
+		<span class="bg_b pad_510 clr_f rad_5 f_14">L5用户：{$L5}</span>
+		<span class="bg_b pad_510 clr_f rad_5 f_14">已激活用户：{$yes_jihuo}</span>
+		<span class="bg_b pad_510 clr_f rad_5 f_14">未激活用户：{$no_jihuo}</span>
+		<span class="bg_b pad_510 clr_f rad_5 f_14">认养总数：{$renyang_sum}</span>
+		<span class="bg_b pad_510 clr_f rad_5 f_14">待释放鸡蛋总数：{$daishifang_eggs_sum}</span>
+		<span class="bg_b pad_510 clr_f rad_5 f_14">现有鸡蛋总数：{$eggs_sum}</span>
+	</div> -->
+
+
+
+	<form id="fm1">
+		<table class="tbl2 bg_f w_100 rad_10 mt_10 clr_79">
+			<thead>
+				<tr style="text-align: left;">
+					<th>ID</th>
+					<th>用户</th>
+					<th>金额</th>
+					<th>操作对象</th>
+					<th>发货地</th>
+					<th>时间</th>
+					<!-- <th>操作</th> -->
+				</tr>
+			</thead>
+			<tbody>
+				<foreach name="lists" item="v">
+					<tr>
+						<td><label><span class="ver_mid">{$v.id}</span></label></td>
+						<td>{$v.uid_text}</td>
+						<td>{$v.jia_jian}{$v.amount}</td>
+						<td>{$v.set_uid_text}</td>
+						<td>{$v.fahuo_text}</td>
+						<td>{$v.add_time|date="Y-m-d H:i:s",###}</td>
+					<!-- 	<td>
+							<if condition="$v.is_check eq 1">
+								<span class="clr_g">已审核</span>
+							<else />
+								<a href="{:U('runCheck', ['id'=>$v['id']])}" class="clr_r" onclick="return confirm('确认审核？');">未审核</a>
+							</if>
+						</td> -->
+<!-- 						<td>
+							<a class="clr_9  edit_item" href="javascript:;" my_url="{:U('edit', array('id'=>$v['id']))}" title="详情" >[详情]</a>
+							&nbsp;
+							<a class=" clr_9 del_item" href="javascript:;" my_url="{:U('del', array('id'=>$v['id']))}" title="删除" >[删除]</a>
+					</td> -->
+				</tr>
+			</foreach>
+		</tbody>
+	</table>
+</form>
+<div class="pager mt_10">
+	{$page}
+</div>
+</div>
+<script>
+$('.send_click').click(function(){
+	if($(this).siblings('.wuliu_no').val() !=''){
+		if(confirm('确认发货')){
+			$.getJSON('{:U("sendOrder")}', {id:$(this).attr('myid'), wuliu_no:$(this).siblings('.wuliu_no').val()}, function(d){
+				if(d.code==1){
+					history.go(0);
+				}
+			});
+		}
+	}
+});
+
+	$('#del_click').click(function(){
+		if(!$('#fm1 input[name="id[]"]').is(':checked')){
+			alert('请选择要删除的选项');
+			return false;
+		}else{
+			if(confirm('确认删除?')){
+				$.post('{:U("delAll")}', $('#fm1').serialize(), function(d){
+					if(d.code==1){
+						history.go(0);
+					}
+				},'json');
+			}
+		}
+	});
+	$('#checkAll').click(function(){
+		$('#fm1 input[type=checkbox]').prop('checked', $(this).find('input[type=checkbox]').prop('checked'));
+	});
+	$('.status_sele').change(function(){
+		if($(this).val()!=''){
+			$.getJSON('{:U("runCheck")}', {id:$(this).attr('myid'), status:$(this).val()}, function(d){
+				if(d.code==1){
+					history.go(0);
+				}
+			});
+		}
+	});
+	$('.edit_item').click(function(){
+		x_admin_show('编辑',$(this).attr('my_url'));
+	});
+	$('.del_item').click(function(){
+		var aa = $(this);
+		layer.confirm('确认删除？', {icon: 3, title:'提示'}, function(index){
+			$.getJSON(aa.attr('my_url'), function(d){
+				if(d.code==1){
+					history.go(0);
+				}
+			});
+			layer.close(index);
+		});
+	});
+	$('.recom_click').click(function(){
+		$.getJSON('{:U("runRecom")}',{id:$(this).attr('myid')}, function(d){if(d.code==1)history.go(0);});
+	});
+	$('.recom_click2').click(function(){
+		$.getJSON('{:U("runRecom2")}',{id:$(this).attr('myid')}, function(d){if(d.code==1)history.go(0);});
+	});
+	$('.order_blur').blur(function(){
+		$.getJSON('{:U("runOrder")}',{id:$(this).attr('myid'), order_id:$(this).val()}, function(d){if(d.code==1)history.go(0);});
+	});
+</script>
+</body>
+</html>

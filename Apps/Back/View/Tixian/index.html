@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<include file="Public:header" />
+</head>
+<div  class="x-body">
+	<div class="fl" style="margin:10px 0 0 0;">
+		  &nbsp; <a href="?sta=" <if condition="$_GET['sta'] eq ''">class="clr_r"</if> >未屏蔽</a>
+		  &nbsp; <a href="?sta=pingbi" <if condition="$_GET['sta'] eq 'pingbi'">class="clr_r"</if> >已屏蔽</a>
+	</div>
+	<div style="float:right;">
+		<form action="{:U('index')}" id="fms">
+			<input name="cid" value="{$_GET['cid']}" type="hidden" />
+			<input lay-verify="required"  name="key" id="key" placeholder="用户名" class="layui-input" style="width:200px;float: left;" />
+			<input type="submit" id="search_click" value="搜索" class="layui-btn" style="float: left;" />
+			<div style="clear: both;"></div>
+		</form>
+		<script>
+			$('#search_click').click(function(){
+				if($('#key').val()==''){
+					alert('请输入关键词');
+					$('#key').focus();
+					return false;
+				}
+			});
+		</script>
+	</div>
+	<div style="clear: both;"></div>
+	<form id="fm1">
+		<table class="tbl2 bg_f w_100 rad_10 mt_10 clr_79">
+			<thead>
+				<tr style="text-align: left;">
+					<th>ID</th>
+					<th>提现用户</th>
+					<th>提现金额</th>
+					<th>实付金额</th>
+					<th>到账类型</th>
+					<th>银行卡号 </th>
+					<th>微信</th>
+					<th>支付宝</th>
+					<th>内容</th>
+					<th>提现时间</th>
+					<th>状态</th>
+					<!-- <th>操作</th> -->
+				</tr>
+			</thead>
+			<tbody>
+				<foreach name="lists" item="v">
+					<tr>
+						<td><label><span class="ver_mid">{$v.id}</span></label></td>
+						<td>{$v.uid_text}<br />{$v.uid_username}</td>
+						<td>{$v.amount}</td>
+						<td>{$v.amount_shifu}</td>
+						<td class="clr_r">{$v.acc_type}</td>
+						<td>{$v.bank.name}-{$v.bank.bank_name}<br />{$v.bank.card_no}</td>
+						<td>
+							<if condition="$v['bank']['weixin_thumbs'] neq ''">
+								<a href="__ROOT__/Attached/{$v['bank']['weixin_thumbs']}" target="_blank">查看收款码</a>
+							</if>
+						</td>
+						<td>
+							<if condition="$v['bank']['zhifubao_thumbs'] neq ''">
+								<a href="__ROOT__/Attached/{$v['bank']['zhifubao_thumbs']}" target="_blank">查看收款码</a>
+							</if>
+						</td>
+						<td>{$v.desc}</td>
+						<td>{$v.add_time|date="Y-m-d H:i:s",###}</td>
+						<td>
+							<if condition="$v.is_check eq 1">
+								<span class="clr_g">已审核</span>
+							<else />
+								<a href="{:U('runCheck', ['id'=>$v['id']])}" class="clr_r" onclick="return confirm('确认审核？');">[未审核]</a>
+							</if>
+
+							&nbsp;
+								<if condition="$v.is_del eq 1">
+									<a class="clr_r">已屏蔽</a>
+								<else />
+									<a class=" clr_9 del_item" href="javascript:;" my_url="{:U('del', array('id'=>$v['id']))}" title="屏蔽" >[屏蔽]</a>
+								</if>
+						</td>
+<!-- 						<td>
+							<a class="clr_9  edit_item" href="javascript:;" my_url="{:U('edit', array('id'=>$v['id']))}" title="详情" >[详情]</a>
+							&nbsp;
+							<a class=" clr_9 del_item" href="javascript:;" my_url="{:U('del', array('id'=>$v['id']))}" title="删除" >[删除]</a>
+					</td> -->
+				</tr>
+			</foreach>
+		</tbody>
+	</table>
+</form>
+<div class="pager mt_10">
+	{$page}
+</div>
+</div>
+<script>
+$('.send_click').click(function(){
+	if($(this).siblings('.wuliu_no').val() !=''){
+		if(confirm('确认发货')){
+			$.getJSON('{:U("sendOrder")}', {id:$(this).attr('myid'), wuliu_no:$(this).siblings('.wuliu_no').val()}, function(d){
+				if(d.code==1){
+					history.go(0);
+				}
+			});
+		}
+	}
+});
+
+	$('#del_click').click(function(){
+		if(!$('#fm1 input[name="id[]"]').is(':checked')){
+			alert('请选择要删除的选项');
+			return false;
+		}else{
+			if(confirm('确认删除?')){
+				$.post('{:U("delAll")}', $('#fm1').serialize(), function(d){
+					if(d.code==1){
+						history.go(0);
+					}
+				},'json');
+			}
+		}
+	});
+	$('#checkAll').click(function(){
+		$('#fm1 input[type=checkbox]').prop('checked', $(this).find('input[type=checkbox]').prop('checked'));
+	});
+	$('.status_sele').change(function(){
+		if($(this).val()!=''){
+			$.getJSON('{:U("runCheck")}', {id:$(this).attr('myid'), status:$(this).val()}, function(d){
+				if(d.code==1){
+					history.go(0);
+				}
+			});
+		}
+	});
+	$('.edit_item').click(function(){
+		x_admin_show('编辑',$(this).attr('my_url'));
+	});
+	$('.del_item').click(function(){
+		var aa = $(this);
+		layer.confirm('确认屏蔽？', {icon: 3, title:'提示'}, function(index){
+			$.getJSON(aa.attr('my_url'), function(d){
+				if(d.code==1){
+					history.go(0);
+				}
+			});
+			layer.close(index);
+		});
+	});
+	$('.recom_click').click(function(){
+		$.getJSON('{:U("runRecom")}',{id:$(this).attr('myid')}, function(d){if(d.code==1)history.go(0);});
+	});
+	$('.recom_click2').click(function(){
+		$.getJSON('{:U("runRecom2")}',{id:$(this).attr('myid')}, function(d){if(d.code==1)history.go(0);});
+	});
+	$('.order_blur').blur(function(){
+		$.getJSON('{:U("runOrder")}',{id:$(this).attr('myid'), order_id:$(this).val()}, function(d){if(d.code==1)history.go(0);});
+	});
+</script>
+</body>
+</html>

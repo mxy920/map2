@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<include file="Public:header" />
+	<script charset="utf-8" src="__PUBLIC__/js/jquery.form.js"></script>
+	<link rel="stylesheet" href="__PUBLIC__/kinder/themes/default/default.css" />
+	<link rel="stylesheet" href="__PUBLIC__/kinder/plugins/code/prettify.css" />
+	<script charset="utf-8" src="__PUBLIC__/kinder/kindeditor-min.js"></script>
+	<script charset="utf-8" src="__PUBLIC__/kinder/lang/zh_CN.js"></script>
+	<script charset="utf-8" src="__PUBLIC__/kinder/plugins/code/prettify.js"></script>
+	<script type="text/javascript" src="__PUBLIC__/js/My97DatePicker/WdatePicker.js"></script>
+	<script>
+		KindEditor.ready(function(K) {
+			var editor1 = K.create('textarea[class="htmltext"]', {
+				cssPath : '__PUBLIC__/kinder/plugins/code/prettify.css',
+				uploadJson : '__PUBLIC__/kinder/upload_json.php',
+				fileManagerJson : '__PUBLIC__/kinder/file_manager_json.php',
+				allowFileManager : true,
+				urlType:'domain',
+			afterBlur: function () { this.sync(); },//注意这里（异步提交时需要同步）
+			afterCreate: function () {
+				var self = this;
+				self.sync();//把富文本编辑器的内容放到 文本域里面去。
+			}
+		});
+			prettyPrint();
+		});
+	</script>
+</head>
+<div class="x-body">
+
+<div class="mt_20 f_14 clr_9">
+
+	<form id="fm1">
+		<input name="id" value="{$order.id}" type="hidden" />
+		<table class="tbl3 bg_f w_100 rad_10 mt_10 clr_79">
+			<tr><td>
+				<select layui-ignore name="chuli_type"  style="width:200px;height: 35px;"  >
+					<option value="1">同意</option>
+					<option value="2">拒绝</option>
+				</select></td></tr>
+			<tr><td><textarea placeholder="备注" name="chuli_memo" 
+				autocomplete="off" style="width:300px;height: 80px;"  class="border1 pad_10 rad_10 f_14" ></textarea></td></tr>
+			<tr><td><input  lay-submit lay-filter="formDemo"  value="确认" type="button"   
+				class="border1  bg_b clr_f f_14" style="padding:5px 20px;" /></td></tr>
+		</table>
+		
+	</form>
+	<script type="text/javascript">
+
+		layui.use('form', function(){
+			var form = layui.form;
+			form.on('submit(formDemo)', function(data){
+					// if($('#send_no').val()==''){
+					// 	alert('请输入发货单号');
+					// 	return false;
+					// }
+					$.post("{:U('runChuli')}", $('#fm1').serialize(), function(d){
+						console.log(d)
+						if(d.code==1){
+							layer.alert("操作成功", {icon: 6},function () {
+							window.parent.location.reload();
+								var index = parent.layer.getFrameIndex(window.name);
+											//关闭当前frame
+											parent.layer.close(index);
+
+								});
+							// alert('操作成功');
+							// history.go(0);
+						}
+					},'json');
+				});
+
+	});
+
+	</script>
+</div>
+</body>
+</html>

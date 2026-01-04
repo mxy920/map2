@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<include file="Public:header" />
+</head>
+<div  class="x-body">
+	<a href="{:U('index',['type'=>'daishiyong'])}" <if condition="$_GET['type'] eq 'daishiyong'">class="clr_r"</if> >待使用</a> |
+	<a href="{:U('index',['type'=>'yizengsong'])}" <if condition="$_GET['type'] eq 'yizengsong'">class="clr_r"</if>>已赠送</a> |
+	<a href="{:U('index',['type'=>'yiduihuan'])}" <if condition="$_GET['type'] eq 'yiduihuan'">class="clr_r"</if>>已兑换</a>
+	<form id="fm1">
+		<table class="tbl2 bg_f w_100 rad_10 mt_10 clr_79">
+			<thead>
+				<tr style="text-align: left;">
+					<th>ID</th>
+					<th>所属用户</th>
+					<th>商品</th>
+					<th>时间</th>
+					<th>券号</th>
+					<th>是否赠送</th>
+					<th>是否兑换</th>
+					<th>兑换时间</th>
+					<th></th>
+				</tr>
+			</thead>
+			<tbody>
+				<foreach name="lists" item="v">
+					<tr>
+						<td>{$v.id}</td>
+						<td>{$v.uid_text}</td>
+						<td>{$v.prod_text}</td>
+						<td>{$v.add_time|date="Y-m-d H:i:s",###}</td>
+						<td>{$v.quan_no}</td>
+						<td>{$v.is_zengsong_text}
+							<if condition="$v.uid_from gt 0">
+								来自{$v.uid_from_text}
+							</if>
+							<br />{$v.desc}
+						</td>
+						<td>{$v.is_duihuan_text}</td>
+						<td>
+							<if condition="$v.is_duihuan eq 1">
+								{$v.duihuan_time|date="Y-m-d H:i:s",###}
+							</if>
+						</td>
+
+						<td>
+							<!-- <a class="clr_9  edit_item" href="javascript:;" my_url="{:U('edit', array('id'=>$v['id']))}" title="详情" >[详情]</a>
+							&nbsp; -->
+							<a class=" clr_9 del_item" href="javascript:;" my_url="{:U('del', array('id'=>$v['id']))}" title="删除" >[删除]</a>
+					</td>
+				</tr>
+			</foreach>
+		</tbody>
+	</table>
+</form>
+<div class="pager mt_10">
+	{$page}
+</div>
+</div>
+<script>
+$('.send_click').click(function(){
+	if($(this).siblings('.wuliu_no').val() !=''){
+		if(confirm('确认发货')){
+			$.getJSON('{:U("sendOrder")}', {id:$(this).attr('myid'), wuliu_no:$(this).siblings('.wuliu_no').val()}, function(d){
+				if(d.code==1){
+					history.go(0);
+				}
+			});
+		}
+	}
+});
+
+	$('#del_click').click(function(){
+		if(!$('#fm1 input[name="id[]"]').is(':checked')){
+			alert('请选择要审核的项');
+			return false;
+		}else{
+			if(confirm('确认审核所选项?')){
+				$.post('{:U("checkAll")}', $('#fm1').serialize(), function(d){
+					if(d.code==1){
+						history.go(0);
+					}
+				},'json');
+			}
+		}
+	});
+	$('#checkAll').click(function(){
+		$('#fm1 input[type=checkbox]').prop('checked', $(this).find('input[type=checkbox]').prop('checked'));
+	});
+	$('.status_sele').change(function(){
+		if($(this).val()!=''){
+			$.getJSON('{:U("runCheck")}', {id:$(this).attr('myid'), status:$(this).val()}, function(d){
+				if(d.code==1){
+					history.go(0);
+				}
+			});
+		}
+	});
+	$('.edit_item').click(function(){
+		x_admin_show('编辑',$(this).attr('my_url'));
+	});
+	$('.del_item').click(function(){
+		var aa = $(this);
+		layer.confirm('确认删除？', {icon: 3, title:'提示'}, function(index){
+			$.getJSON(aa.attr('my_url'), function(d){
+				if(d.code==1){
+					history.go(0);
+				}
+			});
+			layer.close(index);
+		});
+	});
+	$('.recom_click').click(function(){
+		$.getJSON('{:U("runRecom")}',{id:$(this).attr('myid')}, function(d){if(d.code==1)history.go(0);});
+	});
+	$('.recom_click2').click(function(){
+		$.getJSON('{:U("runRecom2")}',{id:$(this).attr('myid')}, function(d){if(d.code==1)history.go(0);});
+	});
+	$('.order_blur').blur(function(){
+		$.getJSON('{:U("runOrder")}',{id:$(this).attr('myid'), order_id:$(this).val()}, function(d){if(d.code==1)history.go(0);});
+	});
+</script>
+</body>
+</html>

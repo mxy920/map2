@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<include file="Public:header" />
+	<script type="text/javascript" src="__PUBLIC__/js/My97DatePicker/WdatePicker.js"></script>
+	<script type="text/javascript" src="__PUBLIC__/js/jquery.form.js"></script>
+	<script>
+		$(function(){
+//上传
+$('#uploadForm').ajaxForm({
+	dataType: 'json',
+	success: function(data){
+		if(data.up_msg=='OK'){
+			data.up_msg = '上传成功！';
+			$('.img_sample'+$('#witch_upload').val()).attr('src','__ROOT__/Attached/'+data.img_url);
+			$('#thumbs'+$('#witch_upload').val()).val(data.img_url);
+		}
+		$('.tips'+$('#witch_upload').val()).text(data.up_msg);
+	},
+	beforeSubmit:function(){
+		$('.tips'+$('#witch_upload').val()).text('正在上传……');
+	}
+});
+$('.go_up').click(function(){
+	$('#witch_upload').val($(this).attr('myid'));
+	$('#thumbs_hide').click();
+});
+$('#thumbs_hide').change(function(){
+	$('#uploadForm').submit();
+});
+});
+</script>
+<style>
+	.ipt_x{width:70px;text-align: center;}
+	.tbl3 td{padding:10px 0 10px 10px;}
+</style>
+</head>
+<div class="x-body">
+	<form action="{:U('runAdd')}" method="post"  id="fm1">
+		<input id="witch_upload" type="hidden" />
+		<table  class="tbl3 bg_f w_100 rad_10 mt_10 clr_79" width="100%" >
+			<tr >
+				<td>会员级别</td>
+				<td>初级会员</td>
+				<td>VIP会员</td>
+				<td>产品代理商</td>
+				<td>社区服务中心</td>
+				<td>区县代理</td>
+				<td>市级代理</td>
+				<td>省级代理</td>
+				<td>联创</td>
+			</tr>
+			<tr>
+				<td>消费金额</td>
+				<td>
+					<input autocomplete="off" name="cj_xfje_price" class="ipt_x" value="{$ret['cj']['xfje_price']}" />元
+				</td>
+				<td>
+					<input autocomplete="off" name="vip_xfje_price" class="ipt_x" value="{$ret['vip']['xfje_price']}" />元
+				</td>
+				<td>
+					<input autocomplete="off" name="cpdls_xfje_price" class="ipt_x" value="{$ret['cpdls']['xfje_price']}" />元
+				</td>
+				<td>
+					<input autocomplete="off" name="sqfwzx_xfje_price" class="ipt_x" value="{$ret['sqfwzx']['xfje_price']}" />元
+				</td>
+				<td>
+					<input autocomplete="off" name="qxdl_xfje_price" class="ipt_x" value="{$ret['qxdl']['xfje_price']}" />元
+				</td>
+				<td>
+					<input autocomplete="off" name="shijdl_xfje_price" class="ipt_x" value="{$ret['shijdl']['xfje_price']}" />元
+				</td>
+				<td>
+					<input autocomplete="off" name="shengjdl_xfje_price" class="ipt_x" value="{$ret['shengjdl']['xfje_price']}" />元
+				</td>
+				<td>
+					<input autocomplete="off" name="lc_xfje_price" class="ipt_x" value="{$ret['lc']['xfje_price']}" />元
+				</td>
+			</tr>
+			<tr>
+				<td>晋升条件</td>
+				<td><input autocomplete="off" name="cj_xfje_count" class="ipt_x" value="0" type="hidden" /></td>
+				<td><input autocomplete="off" name="vip_xfje_count" class="ipt_x" value="0" type="hidden" /></td>
+				<td><input autocomplete="off" name="cpdls_xfje_count" class="ipt_x" value="0" type="hidden"  /></td>
+				<td><input autocomplete="off" name="sqfwzx_xfje_count" class="ipt_x" value="{$ret['sqfwzx']['xfje_count']}" /><br />个产品代理</td>
+				<td><input autocomplete="off" name="qxdl_xfje_count" class="ipt_x" value="{$ret['qxdl']['xfje_count']}" /><br />个社区中心</td>
+				<td><input autocomplete="off" name="shijdl_xfje_count" class="ipt_x" value="{$ret['shijdl']['xfje_count']}" /><br />个区代</td>
+				<td><input autocomplete="off" name="shengjdl_xfje_count" class="ipt_x" value="{$ret['shengjdl']['xfje_count']}" /><br />个市代</td>
+				<td><input autocomplete="off" name="lc_xfje_count" class="ipt_x" value="{$ret['lc']['xfje_count']}" /><br />省代</td>
+			</tr>
+			<tr>
+				<td>折扣优惠</td>
+				<td><input autocomplete="off" name="cj_zkyh" class="ipt_x" value="{$ret['cj']['zkyh']}" />折</td>
+				<td><input autocomplete="off" name="vip_zkyh" class="ipt_x" value="{$ret['vip']['zkyh']}" />折</td>
+				<td><input autocomplete="off" name="cpdls_zkyh" class="ipt_x" value="{$ret['cpdls']['zkyh']}" />折</td>
+				<td><input autocomplete="off" name="sqfwzx_zkyh" class="ipt_x" value="{$ret['sqfwzx']['zkyh']}" />折</td>
+				<td><input autocomplete="off" name="qxdl_zkyh" class="ipt_x" value="{$ret['qxdl']['zkyh']}" />折</td>
+				<td><input autocomplete="off" name="shijdl_zkyh" class="ipt_x" value="{$ret['shijdl']['zkyh']}" />折</td>
+				<td><input autocomplete="off" name="shengjdl_zkyh" class="ipt_x" value="{$ret['shengjdl']['zkyh']}" />折</td>
+				<td><input autocomplete="off" name="lc_zkyh" class="ipt_x" value="{$ret['lc']['zkyh']}" />折</td>
+			</tr>
+			<tr>
+				<td>产品利润</td>
+				<td><input autocomplete="off" name="cj_cplr" class="ipt_x" value="{$ret['cj']['cplr']}" />%</td>
+				<td><input autocomplete="off" name="vip_cplr" class="ipt_x" value="{$ret['vip']['cplr']}" />%</td>
+				<td><input autocomplete="off" name="cpdls_cplr" class="ipt_x" value="{$ret['cpdls']['cplr']}" />%</td>
+				<td><input autocomplete="off" name="sqfwzx_cplr" class="ipt_x" value="{$ret['sqfwzx']['cplr']}" />%</td>
+				<td><input autocomplete="off" name="qxdl_cplr" class="ipt_x" value="{$ret['qxdl']['cplr']}" />%</td>
+				<td><input autocomplete="off" name="shijdl_cplr" class="ipt_x" value="{$ret['shijdl']['cplr']}" />%</td>
+				<td><input autocomplete="off" name="shengjdl_cplr" class="ipt_x" value="{$ret['shengjdl']['cplr']}" />%</td>
+				<td><input autocomplete="off" name="lc_cplr" class="ipt_x" value="{$ret['lc']['cplr']}" />%</td>
+			</tr>
+			<tr>
+				<td>平级奖励</td>
+				<td><input autocomplete="off" name="cj_pjjl" class="ipt_x" value="{$ret['cj']['pjjl']}" />%</td>
+				<td><input autocomplete="off" name="vip_pjjl" class="ipt_x" value="{$ret['vip']['pjjl']}" />%</td>
+				<td><input autocomplete="off" name="cpdls_pjjl" class="ipt_x" value="{$ret['cpdls']['pjjl']}" />%</td>
+				<td><input autocomplete="off" name="sqfwzx_pjjl" class="ipt_x" value="{$ret['sqfwzx']['pjjl']}" />%</td>
+				<td><input autocomplete="off" name="qxdl_pjjl" class="ipt_x" value="{$ret['qxdl']['pjjl']}" />%</td>
+				<td><input autocomplete="off" name="shijdl_pjjl" class="ipt_x" value="{$ret['shijdl']['pjjl']}" />%</td>
+				<td><input autocomplete="off" name="shengjdl_pjjl" class="ipt_x" value="{$ret['shengjdl']['pjjl']}" />%</td>
+				<td><input autocomplete="off" name="lc_pjjl" class="ipt_x" value="{$ret['lc']['pjjl']}" />%</td>
+			</tr>
+			<tr>
+				<td>个人业绩分红</td>
+				<td><input autocomplete="off" name="cj_gryjfh" class="ipt_x" value="{$ret['cj']['gryjfh']}" />%</td>
+				<td><input autocomplete="off" name="vip_gryjfh" class="ipt_x" value="{$ret['vip']['gryjfh']}" />%</td>
+				<td><input autocomplete="off" name="cpdls_gryjfh" class="ipt_x" value="{$ret['cpdls']['gryjfh']}" />%</td>
+				<td><input autocomplete="off" name="sqfwzx_gryjfh" class="ipt_x" value="{$ret['sqfwzx']['gryjfh']}" />%</td>
+				<td><input autocomplete="off" name="qxdl_gryjfh" class="ipt_x" value="{$ret['qxdl']['gryjfh']}" />%</td>
+				<td><input autocomplete="off" name="shijdl_gryjfh" class="ipt_x" value="{$ret['shijdl']['gryjfh']}" />%</td>
+				<td><input autocomplete="off" name="shengjdl_gryjfh" class="ipt_x" value="{$ret['shengjdl']['gryjfh']}" />%</td>
+				<td><input autocomplete="off" name="lc_gryjfh" class="ipt_x" value="{$ret['lc']['gryjfh']}" />%</td>
+			</tr>
+			<tr>
+				<td>公司业绩分红</td>
+				<td><input autocomplete="off" name="cj_gsyjfh" class="ipt_x" value="{$ret['cj']['gsyjfh']}" />%</td>
+				<td><input autocomplete="off" name="vip_gsyjfh" class="ipt_x" value="{$ret['vip']['gsyjfh']}" />%</td>
+				<td><input autocomplete="off" name="cpdls_gsyjfh" class="ipt_x" value="{$ret['cpdls']['gsyjfh']}" />%</td>
+				<td><input autocomplete="off" name="sqfwzx_gsyjfh" class="ipt_x" value="{$ret['sqfwzx']['gsyjfh']}" />%</td>
+				<td><input autocomplete="off" name="qxdl_gsyjfh" class="ipt_x" value="{$ret['qxdl']['gsyjfh']}" />%</td>
+				<td><input autocomplete="off" name="shijdl_gsyjfh" class="ipt_x" value="{$ret['shijdl']['gsyjfh']}" />%</td>
+				<td><input autocomplete="off" name="shengjdl_gsyjfh" class="ipt_x" value="{$ret['shengjdl']['gsyjfh']}" />%</td>
+				<td><input autocomplete="off" name="lc_gsyjfh" class="ipt_x" value="{$ret['lc']['gsyjfh']}" />%</td>
+			</tr>
+			<tr>
+				<td>区域业绩</td>
+				<td><input autocomplete="off" name="cj_qyyj" class="ipt_x" value="{$ret['cj']['qyyj']}" />%</td>
+				<td><input autocomplete="off" name="vip_qyyj" class="ipt_x" value="{$ret['vip']['qyyj']}" />%</td>
+				<td><input autocomplete="off" name="cpdls_qyyj" class="ipt_x" value="{$ret['cpdls']['qyyj']}" />%</td>
+				<td><input autocomplete="off" name="sqfwzx_qyyj" class="ipt_x" value="{$ret['sqfwzx']['qyyj']}" />%</td>
+				<td><input autocomplete="off" name="qxdl_qyyj" class="ipt_x" value="{$ret['qxdl']['qyyj']}" />%</td>
+				<td><input autocomplete="off" name="shijdl_qyyj" class="ipt_x" value="{$ret['shijdl']['qyyj']}" />%</td>
+				<td><input autocomplete="off" name="shengjdl_qyyj" class="ipt_x" value="{$ret['shengjdl']['qyyj']}" />%</td>
+				<td><input autocomplete="off" name="lc_qyyj" class="ipt_x" value="{$ret['lc']['qyyj']}" />%</td>
+			</tr>
+
+
+			<tr><td></td><td><input type="submit" value=" 保存 " class="layui-btn" /></td></tr>
+		</table>
+	</form>
+	<form style="display: none;" id="uploadForm" enctype="multipart/form-data"  method="post" action="{:U('runUpload')}">
+		<input type="file" name="thumbs_hide" id="thumbs_hide" />
+	</form>
+</div>
+</body>
+</html>

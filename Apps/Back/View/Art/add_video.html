@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<include file="Public:header" />
+<link rel="stylesheet" href="__PUBLIC__/kinder/themes/default/default.css" />
+<link rel="stylesheet" href="__PUBLIC__/kinder/plugins/code/prettify.css" />
+<script charset="utf-8" src="__PUBLIC__/kinder/kindeditor-min.js"></script>
+<script charset="utf-8" src="__PUBLIC__/kinder/lang/zh_CN.js"></script>
+<script charset="utf-8" src="__PUBLIC__/kinder/plugins/code/prettify.js"></script>
+<script type="text/javascript" src="__PUBLIC__/js/My97DatePicker/WdatePicker.js"></script>
+<script charset="utf-8" src="__PUBLIC__/js/jquery.form.js"></script>
+<script type="text/javascript" src="__PUBLIC__/js/jquery.validate.min.js"></script>
+<style>
+.ke-toolbar:{background: #fff !important;}
+</style>
+<script>
+	KindEditor.ready(function(K) {
+		var editor1 = K.create('textarea[class="htmltext"]', {
+			cssPath : '__PUBLIC__/kinder/plugins/code/prettify.css',
+			uploadJson : '__PUBLIC__/kinder/upload_json.php',
+			fileManagerJson : '__PUBLIC__/kinder/file_manager_json.php',
+			allowFileManager : true,
+			urlType:'domain',
+			afterBlur: function () { this.sync(); },//注意这里（异步提交时需要同步）
+			afterCreate: function () {
+				var self = this;
+				self.sync();//把富文本编辑器的内容放到 文本域里面去。
+			}
+		});
+		prettyPrint();
+	});
+$(function(){
+	//上传
+		$('#uploadForm').ajaxForm({
+			dataType: 'json',
+				success: function(data){
+						if(data.up_msg=='OK'){
+							data.up_msg = '上传成功！';
+							$('#img_wrap').html('<img src="__ROOT__/Attached/'+data.img_url+'" style="width:80px;height:80px;" />');
+							$('#thumbs').val(data.img_url);
+						}
+						$('.tips').text(data.up_msg);
+				},
+				beforeSubmit:function(){
+				}
+			});
+			$('.go_up').click(function(){
+					$('#thumbs_hide').click();
+			});
+			$('#thumbs_hide').change(function(){
+				$('#uploadForm').submit();
+			});
+	//上传
+		$('#uploadForm2').ajaxForm({
+			dataType: 'json',
+				success: function(data){
+						if(data.up_msg=='OK'){
+							data.up_msg = '上传成功！';
+							$('#img_wrap2').html('<img src="__ROOT__/Attached/'+data.img_url+'" style="width:80px;height:80px;" />');
+							$('#thumbs2').val(data.img_url);
+						}
+						$('.tips2').text(data.up_msg);
+				},
+				beforeSubmit:function(){
+				}
+			});
+			$('.go_up2').click(function(){
+					$('#thumbs_hide2').click();
+			});
+			$('#thumbs_hide2').change(function(){
+				$('#uploadForm2').submit();
+			});
+});
+</script>
+</head>
+	<div class="x-body">
+			<form id="fm1" class="layui-form" method="post">
+				<input type="hidden" name="type" value="{$_GET['type']}" />
+				<input type="hidden" name="cat_id" value="{$_GET['cid']}" />
+				<table class="tbl3 bg_f w_100 rad_10 mt_10 clr_79">
+					<tr><td style="width:100px;">标题</td><td><input lay-verify="required" placeholder="必填"  name="title" class="layui-input"/></td></tr>
+					<tr><td  style="width:100px;">折扣百分比</td><td>
+				<input name="zhekou" class="layui-input" lay-verify="required"   placeholder="必填"  />
+				8折写0.8，95折写0.95，以此类推</td>
+			
+					 <tr><td style="width:100px;">起止时间</td>
+						<td>
+							<!-- <textarea name="summary" class="layui-textarea" placeholder=""  ></textarea> -->
+							<input lay-verify="required" placeholder="开始时间"  name="start_time" id="start_time" class="layui-input"/>
+							<input lay-verify="required" placeholder="结束时间"  name="end_time" id="end_time" class="layui-input"/>
+						</td>
+					 </tr>
+						<tr>
+							<td >缩略图</td><td>
+								<span id="img_wrap"></span>
+								<span>
+									<input name="thumbs" id="thumbs" type="hidden"  />
+									<input type="button" class="go_up layui-btn" value="上传"  />
+									<span class="tips">(2M以内，jpg/png，200*200)</span>
+								</span>
+							</td>
+						</tr>
+						<!-- <tr>
+							<td >名片二维码</td><td>
+								<span id="img_wrap2"></span>
+								<span>
+									<input name="thumbs2" id="thumbs2" type="hidden"  />
+									<input type="button" class="go_up2 layui-btn" value="上传"  />
+									<span class="tips2">2M以内、jpg/png </span>
+								</span>
+							</td>
+						</tr> -->
+						<!-- <tr ><td>内容</td><td><textarea class="htmltext w_100" name="content" style="height:500px;visibility:hidden;" ></textarea></td></tr> -->
+					<tr><td></td><td><input type="submit" value="添加" lay-submit lay-filter="formDemo" class="layui-btn" /></td></tr>
+				</table>
+			</form>
+			<script>
+layui.use('laydate', function(){
+	var laydate = layui.laydate;
+	//执行一个laydate实例
+	laydate.render({
+		elem: '#start_time', //指定元素
+	type:'datetime'
+	});
+});
+
+layui.use('laydate', function(){
+	var laydate = layui.laydate;
+	//执行一个laydate实例
+	laydate.render({
+		elem: '#end_time', //指定元素
+		type:'datetime'
+	});
+});
+
+
+ layui.use('form', function(){
+	var form = layui.form;
+	//监听提交
+	form.on('submit(formDemo)', function(data){
+		// $.post("{:U('runAdd')}",data.field, function(d){
+			$.post("{:U('runAdd')}",$('#fm1').serialize(), function(d){
+			if(d.code == 1){
+				layer.alert("增加成功", {icon: 6},function () {
+					window.parent.location.reload();
+						var index = parent.layer.getFrameIndex(window.name);
+									//关闭当前frame
+									parent.layer.close(index);
+						});
+			}
+		},'json');
+			return false;
+	});
+});
+</script>
+			<form style="display: none;" id="uploadForm" enctype="multipart/form-data"  method="post" action="{:U('Tools/runUpload')}">
+				<input type="file" name="thumbs_hide" id="thumbs_hide" />
+			</form>
+			<form style="display: none;" id="uploadForm2" enctype="multipart/form-data"  method="post" action="{:U('Tools/runUpload')}">
+				<input type="file" name="thumbs_hide" id="thumbs_hide2" />
+			</form>
+	</div>
+</body>
+</html>

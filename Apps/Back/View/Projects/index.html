@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>SVG 项目管理</title>
+<include file="Public:header" />
+
+<style>
+/* 卡片容器 */
+.svg-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* 单个卡片 */
+.svg-card{
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    overflow: hidden;
+    transition: all .2s;
+}
+.svg-card:hover{
+    box-shadow: 0 6px 18px rgba(0,0,0,.08);
+    transform: translateY(-2px);
+}
+
+/* SVG 预览区域 */
+.svg-preview{
+    height: 180px;
+    background: #f6f7f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.svg-preview img{
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* 内容区 */
+.svg-info{
+    padding: 12px 14px;
+}
+.svg-title{
+    font-size: 15px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 4px;
+}
+.svg-id{
+    font-size: 12px;
+    color: #999;
+}
+
+/* 操作区 */
+.svg-actions{
+    padding: 10px 14px 14px;
+    display: flex;
+    gap: 8px;
+}
+.svg-actions .layui-btn{
+    flex: 1;
+}
+.svg-title-edit{
+    cursor: pointer;
+    color: #333;
+}
+.svg-title-edit:hover{
+    color: #1E9FFF;
+    text-decoration: underline;
+}
+
+</style>
+</head>
+
+<body>
+<div class="x-body">
+
+    <xblock>
+        <button class="layui-btn" onclick="openAdd()">
+            <i class="layui-icon">&#xe67c;</i> 上传总 SVG
+        </button>
+    </xblock>
+
+    <!-- SVG 卡片列表 -->
+    <div class="svg-grid">
+        <volist name="lists" id="v">
+            <div class="svg-card">
+                <div class="svg-preview">
+                    <img src="{$v.pic}" alt="{$v.name}">
+                </div>
+
+                <div class="svg-info">
+                    <div class="svg-title svg-title-edit"
+                         onclick="editName({$v.id}, '{$v.name|addslashes}')"
+                         title="点击修改项目名">
+                        {$v.name}
+                    </div>
+
+                    <div class="svg-id">ID：{$v.id}</div>
+                </div>
+
+                <div class="svg-actions">
+                    
+                    <button class="layui-btn layui-btn-danger layui-btn-sm" onclick="del({$v.id})" style="background-color:#f35858">
+                        删除
+                    </button>
+                    <a class="layui-btn layui-btn-normal layui-btn-sm"
+                       href="{:U('Projects/children', array('pid'=>$v['id']))}">
+                        子 SVG
+                    </a>
+                </div>
+            </div>
+        </volist>
+    </div>
+
+</div>
+
+<script>
+layui.use(['layer'], function(){
+    window.layer = layui.layer;
+});
+/**
+ * 修改项目名
+ */
+function editName(id, oldName){
+    layer.open({
+        type: 1,
+        title: '修改项目名',
+        area: ['360px', '180px'],
+        content: `
+        <div style="padding:20px">
+            <div class="layui-form-item">
+                <input type="text"
+                       id="newName"
+                       class="layui-input"
+                       value="${oldName}">
+            </div>
+            <div style="text-align:right;margin-top:15px">
+                <button class="layui-btn layui-btn-normal"
+                        onclick="saveName(${id})">
+                    保存
+                </button>
+            </div>
+        </div>
+        `
+    });
+}
+
+/**
+ * 保存项目名
+ */
+function saveName(id){
+    var name = $('#newName').val().trim();
+    if(!name){
+        layer.msg('项目名不能为空');
+        return;
+    }
+
+    $.post(
+        "{:U('Projects/updateName')}",
+        {id: id, name: name},
+        function(res){
+            if(res.code == 1){
+                layer.msg('修改成功', {icon:1}, function(){
+                    location.reload(); // 简单稳定
+                });
+            }else{
+                layer.msg(res.msg || '修改失败', {icon:2});
+            }
+        }
+    );
+}
+
+/**
+ * 打开上传弹窗
+ */
+function openAdd(){
+    layer.open({
+        type: 1,
+        title: '上传总 SVG',
+        area: ['420px', '260px'],
+        content: `
+        <div style="padding:20px">
+            <form class="layui-form" id="svgForm">
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label">项目名</label>
+                    <div class="layui-input-block">
+                        <input type="text" name="name" required class="layui-input">
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label">SVG</label>
+                    <div class="layui-input-block">
+                        <button type="button" class="layui-btn" id="chooseSvg">
+                            <i class="layui-icon">&#xe67c;</i> 选择 SVG
+                        </button>
+                        <span id="svgName" style="margin-left:10px;color:#666;"></span>
+                        <input type="file" name="svg" id="svgInput" accept=".svg" style="display:none">
+                    </div>
+                </div>
+
+                <div class="layui-form-item" style="text-align:right">
+                    <button type="button" class="layui-btn layui-btn-normal" onclick="submitSvg()">上传</button>
+                </div>
+            </form>
+        </div>
+        `
+    });
+}
+
+$(document).on('click', '#chooseSvg', function(){
+    $('#svgInput').click();
+});
+$(document).on('change', '#svgInput', function(){
+    if(this.files[0]){
+        $('#svgName').text(this.files[0].name);
+    }
+});
+
+/**
+ * 提交上传
+ */
+function submitSvg(){
+    var fd = new FormData(document.getElementById('svgForm'));
+
+    $.ajax({
+        url: "{:U('Projects/uploadMaster')}",
+        type: "POST",
+        data: fd,
+        processData: false,
+        contentType: false,
+        success: function(res){
+            if(res.code == 1){
+                layer.msg('上传成功', {icon:1}, function(){
+                    location.reload();
+                });
+            }else{
+                layer.msg(res.msg || '上传失败', {icon:2});
+            }
+        }
+    });
+}
+
+/**
+ * 删除
+ */
+function del(id){
+    layer.confirm('确定删除该项目及其所有子 SVG？', function(){
+        $.get("{:U('Projects/delMaster')}", {id:id}, function(res){
+            if(res.code == 1){
+                layer.msg('已删除', {icon:1}, function(){
+                    location.reload();
+                });
+            }
+        });
+    });
+}
+</script>
+</body>
+</html>

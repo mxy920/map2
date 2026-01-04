@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600">
+  <path d="M410 130
+           L590 130
+           Q620 160 590 190
+           L590 270
+           Q560 300 590 330
+           L590 350
+           L410 350
+           Q380 320 410 290
+           L410 130 Z"
+        fill="none" stroke="#000" stroke-width="2"/>
+</svg>

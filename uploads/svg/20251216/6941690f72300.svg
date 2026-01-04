@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420">
+
+    <!-- =====================
+         主轮廓（整体形状）
+         ===================== -->
+    <g id="master-outline" class="clickable state-empty" title="✎ Click to edit">
+        <polygon points="
+                40,60
+                520,40
+                560,140
+                500,360
+                260,390
+                80,320
+                30,180
+            " fill="#f2f4f8" stroke="#333" stroke-width="3"></polygon>
+    </g>
+
+    <!-- =====================
+         子 SVG 1
+         ===================== -->
+    <g id="state-1" data-name="区域一" class="clickable state-empty" title="✎ Click to edit">
+        <polygon points="
+                40,60
+                520,40
+                480,140
+                240,150
+                120,120
+                60,140
+            " fill="#5FB878" stroke="#333" stroke-width="2"></polygon>
+    </g>
+
+    <!-- =====================
+         子 SVG 2
+         ===================== -->
+    <g id="state-2" data-name="区域二" class="clickable state-empty" title="✎ Click to edit">
+        <polygon points="
+                240,150
+                480,140
+                520,260
+                360,300
+                260,260
+            " fill="#FFB800" stroke="#333" stroke-width="2"></polygon>
+    </g>
+
+    <!-- =====================
+         子 SVG 3
+         ===================== -->
+    <g id="state-3" data-name="区域三" class="clickable state-empty" title="✎ Click to edit">
+        <polygon points="
+                60,140
+                120,120
+                240,150
+                260,260
+                360,300
+                260,390
+                80,320
+                30,180
+            " fill="#1E9FFF" stroke="#333" stroke-width="2"></polygon>
+    </g>
+
+</svg>

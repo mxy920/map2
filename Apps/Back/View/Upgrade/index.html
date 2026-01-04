@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<include file="Public:header" />
+</head>
+<div  class="x-body">
+	<div class="fl f_14 mt_10">
+		原级别：
+		<a class="f_14"  href="{:U('index', ['level'=>0, 'type'=>'old'])}" <if condition="$_GET['type'] eq 'old' and $_GET['level'] eq 0">style="color:red;"</if> >[0]</a>
+		<a class="f_14"  href="{:U('index', ['level'=>1, 'type'=>'old'])}" <if condition="$_GET['type'] eq 'old' and $_GET['level'] eq 1">style="color:red;"</if>>[1]</a>
+		<a class="f_14"  href="{:U('index', ['level'=>2, 'type'=>'old'])}" <if condition="$_GET['type'] eq 'old' and $_GET['level'] eq 2">style="color:red;"</if>>[2]</a>
+		<a class="f_14"  href="{:U('index', ['level'=>3, 'type'=>'old'])}" <if condition="$_GET['type'] eq 'old' and $_GET['level'] eq 3">style="color:red;"</if>>[3]</a>
+		<a class="f_14"  href="{:U('index', ['level'=>4, 'type'=>'old'])}" <if condition="$_GET['type'] eq 'old' and $_GET['level'] eq 4">style="color:red;"</if>>[4]</a>
+		<a class="f_14"  href="{:U('index', ['level'=>5, 'type'=>'old'])}" <if condition="$_GET['type'] eq 'old' and $_GET['level'] eq 5">style="color:red;"</if>>[5]</a>
+		&nbsp;&nbsp;&nbsp;&nbsp;
+		新级别：
+		<a class="f_14"  href="{:U('index', ['level'=>0, 'type'=>'new'])}" <if condition="$_GET['type'] eq 'new' and $_GET['level'] eq 0">style="color:red;"</if>>[0]</a>
+		<a class="f_14"  href="{:U('index', ['level'=>1, 'type'=>'new'])}" <if condition="$_GET['type'] eq 'new' and $_GET['level'] eq 1">style="color:red;"</if>>[1]</a>
+		<a class="f_14"  href="{:U('index', ['level'=>2, 'type'=>'new'])}" <if condition="$_GET['type'] eq 'new' and $_GET['level'] eq 2">style="color:red;"</if>>[2]</a>
+		<a class="f_14"  href="{:U('index', ['level'=>3, 'type'=>'new'])}" <if condition="$_GET['type'] eq 'new' and $_GET['level'] eq 3">style="color:red;"</if>>[3]</a>
+		<a class="f_14"  href="{:U('index', ['level'=>4, 'type'=>'new'])}" <if condition="$_GET['type'] eq 'new' and $_GET['level'] eq 4">style="color:red;"</if>>[4]</a>
+		<a class="f_14"  href="{:U('index', ['level'=>5, 'type'=>'new'])}" <if condition="$_GET['type'] eq 'new' and $_GET['level'] eq 5">style="color:red;"</if>>[5]</a>
+	</div>
+	<div style="float:right;">
+		<form action="{:U('index')}" id="fms">
+			<input name="cid" value="{$_GET['cid']}" type="hidden" />
+			<input lay-verify="required"  name="key" id="key" placeholder="登录名" autocomplete="off" class="layui-input" style="width:200px;float: left;" />
+			<input type="submit" id="search_click" value="搜索" class="layui-btn" style="float: left;" />
+			<div style="clear: both;"></div>
+		</form>
+		<script>
+			$('#search_click').click(function(){
+				if($('#key').val()==''){
+					alert('请输入关键词');
+					$('#key').focus();
+					return false;
+				}
+			});
+		</script>
+	</div>
+	<div style="clear: both;"></div>
+	<form id="fm1">
+		<table class="tbl2 bg_f w_100 rad_10 mt_10 clr_79">
+			<thead>
+				<tr style="text-align: left;">
+					<th>ID</th>
+					<th>用户ID</th>
+					<th>登录名</th>
+					<th>原级别</th>
+					<th>新级别 </th>
+					<th>升级时间</th>
+				</tr>
+			</thead>
+			<tbody>
+				<foreach name="lists" item="v">
+					<tr>
+						<td><label><span class="ver_mid">{$v.id}</span></label></td>
+						<td>{$v.uid}</td>
+						<td>{$v.uid_text}</td>
+						<td>{$v.old_level}</td>
+						<td>{$v.new_level}</td>
+						<td>{$v.add_time|date="Y-m-d H:i:s",###}</td>
+<!-- 						<td>
+							<a class="clr_9  edit_item" href="javascript:;" my_url="{:U('edit', array('id'=>$v['id']))}" title="详情" >[详情]</a>
+							&nbsp;
+							<a class=" clr_9 del_item" href="javascript:;" my_url="{:U('del', array('id'=>$v['id']))}" title="删除" >[删除]</a>
+					</td> -->
+				</tr>
+			</foreach>
+		</tbody>
+	</table>
+</form>
+<div class="pager mt_10">
+	{$page}
+</div>
+</div>
+<script>
+$('.send_click').click(function(){
+	if($(this).siblings('.wuliu_no').val() !=''){
+		if(confirm('确认发货')){
+			$.getJSON('{:U("sendOrder")}', {id:$(this).attr('myid'), wuliu_no:$(this).siblings('.wuliu_no').val()}, function(d){
+				if(d.code==1){
+					history.go(0);
+				}
+			});
+		}
+	}
+});
+
+	$('#del_click').click(function(){
+		if(!$('#fm1 input[name="id[]"]').is(':checked')){
+			alert('请选择要删除的选项');
+			return false;
+		}else{
+			if(confirm('确认删除?')){
+				$.post('{:U("delAll")}', $('#fm1').serialize(), function(d){
+					if(d.code==1){
+						history.go(0);
+					}
+				},'json');
+			}
+		}
+	});
+	$('#checkAll').click(function(){
+		$('#fm1 input[type=checkbox]').prop('checked', $(this).find('input[type=checkbox]').prop('checked'));
+	});
+	$('.status_sele').change(function(){
+		if($(this).val()!=''){
+			$.getJSON('{:U("runCheck")}', {id:$(this).attr('myid'), status:$(this).val()}, function(d){
+				if(d.code==1){
+					history.go(0);
+				}
+			});
+		}
+	});
+	$('.edit_item').click(function(){
+		x_admin_show('编辑',$(this).attr('my_url'));
+	});
+	$('.del_item').click(function(){
+		var aa = $(this);
+		layer.confirm('确认删除？', {icon: 3, title:'提示'}, function(index){
+			$.getJSON(aa.attr('my_url'), function(d){
+				if(d.code==1){
+					history.go(0);
+				}
+			});
+			layer.close(index);
+		});
+	});
+	$('.recom_click').click(function(){
+		$.getJSON('{:U("runRecom")}',{id:$(this).attr('myid')}, function(d){if(d.code==1)history.go(0);});
+	});
+	$('.recom_click2').click(function(){
+		$.getJSON('{:U("runRecom2")}',{id:$(this).attr('myid')}, function(d){if(d.code==1)history.go(0);});
+	});
+	$('.order_blur').blur(function(){
+		$.getJSON('{:U("runOrder")}',{id:$(this).attr('myid'), order_id:$(this).val()}, function(d){if(d.code==1)history.go(0);});
+	});
+</script>
+</body>
+</html>

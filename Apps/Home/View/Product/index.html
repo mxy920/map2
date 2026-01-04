@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html >
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title></title>
+<meta name="keywords" content="" />
+<meta name="description" content="" />
+<script type="text/javascript" src="__PUBLIC__/js/jquery-1.11.1.min.js"></script>
+<script type="text/javascript" src="__PUBLIC__/js/swiper.min.js"></script>
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/swiper.min.css">
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/css.css" />
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/bootstrap.min.css" />
+<style>
+@media screen {
+  /* 屏幕样式规则 */
+
+  @media (min-width: 992px) {
+   	.da_sub_nav{position: absolute;top:30px;left:50px;z-index: 99;background: #f6e3d5;}
+  }
+
+  @media (max-width: 992px) {
+  	.xiao_100{width:100%;}
+
+  }
+}
+</style>
+
+</head>
+
+<body style="background: #f7f7f7;">
+
+	<include file="Public:top2" />
+
+	<div class="container overh" style="padding:0;max-width:1200px;margin:0 auto;">
+		<div class="bg_f mt_20 padl_20">
+
+	<!-- 		<div class="   dis_f ali_ct f_14 flex_w padt_10" >
+				<a href="#" class="dis_b text-decoration-none border1 mr_20 pad_510 mt_10" style="color: #333;">asdfasd</a>
+				<a href="#" class="dis_b text-decoration-none border1 mr_20 pad_510 mt_10" style="color: #333;">asdfasd</a>
+			
+			</div> -->
+			<div class="pad_5"></div>
+			<div class="   dis_f ali_ct f_14 flex_w " >
+				<foreach name="cates" item="v">
+					<if condition="$_GET['cid'] eq $v['id']">
+						<a href="{:U('Product/index',['cid'=>$v['id']])}" 
+							class="dis_b text-decoration-none border1 mr_20 pad_510 mt_10 ellipsis1 rad_5" style="color: #fff;background: #1066e6;">{$v.name}</a>
+					<else />
+						<a href="{:U('Product/index',['cid'=>$v['id']])}" 
+							class="dis_b text-decoration-none border1 mr_20 pad_510 mt_10 ellipsis1 rad_5" style="color: #333;">{$v.name}</a>
+					</if>
+				</foreach>
+			</div>
+
+							
+				<if condition="$cat_cur">
+					<div class="   dis_f ali_ct f_14 flex_w ">
+						<a href='#.' class="dis_b text-decoration-none  pad_510 mt_10 ellipsis1 rad_5">{$cat_cur.name}：</a>
+						<foreach name="cat2" item="v">
+							<if condition="$_GET['cid2'] eq $v['id']">
+								<a href="{:U('Product/index',['cid'=>$v['pid'],'cid2'=>$v['id']])}" 
+									class="dis_b text-decoration-none border1 mr_20 pad_510 mt_10 ellipsis1 rad_5" style="color: #fff;background: #1066e6;">{$v.name}</a>
+							<else />
+								<a href="{:U('Product/index',['cid'=>$v['pid'],'cid2'=>$v['id']])}" 
+									class="dis_b text-decoration-none border1 mr_20 pad_510 mt_10 ellipsis1 rad_5" style="color: #333;">{$v.name}</a>
+							</if>
+						</foreach>
+					</div>
+				</if>
+			<div class="pad_10"></div>
+		</div>	
+		<div class="pad_10"></div>
+		<div class="row  " style="padding:0;margin:0 -8px;">
+			<foreach name="lists" item="v">
+				<div class="col-6  col-lg-3" style="padding:7px;">
+					<div class="pad_10 bg_f " style="box-sizing: border-box;">
+						<a href="{:U('Product/view',['id'=>$v['id']])}"><img src="__ROOT__/Attached/{$v.pic}" style="width:100%;" /></a>
+						<div class="f_14">
+							<div class="mt_10">{$v.title}</div>
+							<div class="dis_f ali_ct mt_5">Price: <div class="f_wei f_18">${$v.price}</div></div>
+							<div class="dis_f  ali_ct jus_bt mt_10 ">
+								<a style="background: #1066e6;padding:2px 10px;border-radius: 3px;color: #fff;" 
+									class="dis_b  f_12 text-decoration-none " href="{:U('Product/view',['id'=>$v['id']])}">View</a>
+								<div style="color: #1066e6;">Need Login</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</foreach>
+
+		</div>
+	</div>
+
+	<div class="padt_40"></div>
+	<include file="Public:footer" />
+
+
+
+</body>
+
+
+</html>

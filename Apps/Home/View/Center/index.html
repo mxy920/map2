@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>{$res.title}</title>
+<meta name="keywords" content="" />
+<meta name="description" content="" />
+<script type="text/javascript" src="__PUBLIC__/js/jquery-1.11.1.min.js"></script>
+<script type="text/javascript" src="__PUBLIC__/js/swiper.min.js"></script>
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/swiper.min.css">
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/css.css" />
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/bootstrap.min.css" />
+
+<link href="__PUBLIC__/css/swiper-bundle.min.css" rel="stylesheet" type="text/css">
+
+<script src="__PUBLIC__/js/swiper-bundle.min.js"></script>
+<style>
+@media screen {
+  /* 屏幕样式规则 */
+
+  @media (min-width: 992px) {
+   	.da_sub_nav{position: absolute;top:30px;left:50px;z-index: 99;background: #f6e3d5;}
+  }
+
+  @media (max-width: 992px) {
+  	.xiao_100{width:100%;}
+
+  }
+}
+</style>
+</head>
+<style type="text/css">
+	.tbl_cart td{padding:10px;border:1px solid #eee;}
+</style>
+<body>
+
+<include file="Public:top2" />
+
+
+<div class="body" >
+	<div class="bg_f2"><div class="f_14 padt_10 container">Home > Account center >  {$session_user['username']}</div></div>
+		<div class="container " style="min-height: 500px;">
+
+				<div class="mt_30">
+					<table  style=" width: 100%;" class="mt_30 tbl_cart">
+						<tr style="background: #f7f7f7;">
+							<th style="width: 120px;">Time</th>
+							<th  style="width: 200px;">Order no</th>
+							<th>Total</th>
+							<th>Pay</th>
+							<th>First name<br />Last name</th>
+							<th>Country / Region<br />Street address<br />Town / City  <br />State / County</th>
+							<th>Postcode / ZIP <br />Phone<br />Email address </th>
+							<th></th>
+						</tr>
+						<foreach name="lists" item="v">
+							<tr>
+								<td>{$v.add_time|date="Y-m-d",###}<br />{$v.add_time|date="H:i:s",###}</td>
+								<td>{$v.order_no}</td>
+								<td>{$v.price_all}</td>
+								<td>
+									<if condition="$v.is_pay eq 1">yes<else />no</if>
+								</td>
+								<td>{$v.first_name}<br />{$v.last_name}</td>
+								<td>{$v.country}<br />{$v.street} <br />{$v.address}<br />{$v.city} {$v.county} </td>
+								<td>{$v.postcode}<br />{$v.phone} <br />{$v.email}</td>
+								<td><a href="{:U('detail',['id'=>$v['id']])}">[more]</a></td>
+							</tr>
+						</foreach>
+					</table>
+				</div>
+			
+			<div class="pager mt_30">{$page}</div>
+
+		</div>
+
+		<div class="pad_30"></div>
+	</div>
+
+	
+	
+	
+</div>
+
+<include file="Public:footer" />
+
+<script src="__PUBLIC__/images/swiper.min.js"></script>
+<script src="__PUBLIC__/images/wow.min.js"></script>
+<script src="__PUBLIC__/images/index.js" id="js" page="home"></script>
+<script src="__PUBLIC__/images/Site_Common.js"  page="home"></script>
+
+</body></html>

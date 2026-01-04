@@ -1,0 +1,1 @@
+<?phpnamespace Home\Controller;use Think\Controller;class AboutController extends CommController {	function _initialize(){		parent::_initialize();	}	function index(){		$this->res = M('Art')->where(['cat_id'=>707])->find();		$this->display();	}}

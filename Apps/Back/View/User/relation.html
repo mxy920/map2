@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<include file="Public:header" />
+</head>
+<body>
+	<div   class="x-body">
+
+
+		<table  class="tbl2 bg_f w_100 rad_10 mt_10 clr_79">
+
+			<tbody>
+				<foreach name="lists" item="v">
+					<if condition="$v['id'] neq 186 and $v['pid'] neq 186">
+						<tr>
+							<td>{$v.str}
+								<a href="#." class="f_14 clr_9" myid="{$v.id}" >
+									{$v.username} 
+									<!-- [伞下业绩：{$v.team_yeji}元] -->
+							<!-- 		[个人业绩：{$v.self_yeji}元]
+									[直推：{$v.zhitui_count}人]
+									[激活：{$v.jihuo_count}人] -->
+								</a>
+							</td>
+						</tr>
+					</if>
+				</foreach>
+			</tbody>
+		</table>
+
+	</div>
+</body>
+</html>

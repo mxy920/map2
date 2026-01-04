@@ -1,0 +1,51 @@
+<include file="Public:logo" />
+
+<div class="bg_f">
+	<div class="container  " style="max-width: 1200px;margin:0 auto;padding:0;" >
+		<div class="">
+				<div class="dis_f ali_ct f_14 row padt_10" style="margin:0;">
+					<div class="col-12  col-lg-2 padt_10 pos_rela nav_click">
+						<div class="dis_f ali_ct jus_ct ">
+							<div>All Categories</div>
+							<img src="__PUBLIC__/images/zjl/drop.png" class="dis_b ml_10" />
+						</div>
+						<div class="al_ct pad_10 da_sub_nav nav_sub_lists dis_n"  style="line-height: 30px;background: #fff;" >
+							<foreach name="cates" item="v">
+								<div class="ellipsis1 dis_f ali_ct jus_start "><a href="{:U('Product/index',['cid'=>$v['id']])}" style="color: #333;">{$v.name}</a></div>
+							</foreach>
+						</div>
+					</div>
+					<div class="dis_f ali_ct jus_ct col-12  col-lg-1 padt_10"><a href="{:U('Index/index')}" class="text-reset text-decoration-none">HOME</a></div>
+					<div class="dis_f ali_ct jus_ct col-12  col-lg-1 padt_10"><a href="{:U('Product/index')}" class="text-reset text-decoration-none">PRODUCTS</a></div>
+					<div class="dis_f ali_ct jus_ct col-12  col-lg-1 padt_10"><a href="{:U('Discount/index')}" class="text-reset text-decoration-none">DISCOUNT</a></div>
+					<div class="col-12 col-lg-2 padt_10 pos_rela nav_click">
+						<div class="dis_f ali_ct jus_ct ">
+							<div>ABOUT US</div>
+							<img src="__PUBLIC__/images/zjl/drop.png" class="dis_b ml_10" />
+						</div>
+						<div class="al_ct pad_10 da_sub_nav nav_sub_lists dis_n" style="line-height: 30px;background: #fff;" >
+							<div class="ellipsis1 dis_f ali_ct jus_start ">
+								<a href="{:U('About/index')}" style="color: #333;">ABOUT US</a>
+							</div>
+							<div class="ellipsis1 dis_f ali_ct jus_start ">
+								<a href="{:U('Contact/index')}" style="color: #333;">CONTACT US</a>
+							</div>
+						</div>
+					</div>
+				</div>
+
+		</div>
+	</div>
+	</div>
+
+	<script>
+		$('.nav_click').click(function(e){
+			$(this).find('.nav_sub_lists').toggle();
+			e.stopPropagation();
+
+		});
+
+		$('body').click(function(){
+			$('.nav_sub_lists').hide();
+		});
+	</script>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<include file="Public:header" />
+<script charset="utf-8" src="__PUBLIC__/js/jquery.form.js"></script>
+<link rel="stylesheet" href="__PUBLIC__/kinder/themes/default/default.css" />
+<link rel="stylesheet" href="__PUBLIC__/kinder/plugins/code/prettify.css" />
+<script charset="utf-8" src="__PUBLIC__/kinder/kindeditor-min.js"></script>
+<script charset="utf-8" src="__PUBLIC__/kinder/lang/zh_CN.js"></script>
+<script charset="utf-8" src="__PUBLIC__/kinder/plugins/code/prettify.js"></script>
+<script type="text/javascript" src="__PUBLIC__/js/My97DatePicker/WdatePicker.js"></script>
+<script>
+	KindEditor.ready(function(K) {
+		var editor1 = K.create('textarea[class="htmltext"]', {
+			cssPath : '__PUBLIC__/kinder/plugins/code/prettify.css',
+			uploadJson : '__PUBLIC__/kinder/upload_json.php',
+			fileManagerJson : '__PUBLIC__/kinder/file_manager_json.php',
+			allowFileManager : true,
+			urlType:'domain',
+			afterBlur: function () { this.sync(); },//注意这里（异步提交时需要同步）
+			afterCreate: function () {
+				var self = this;
+				self.sync();//把富文本编辑器的内容放到 文本域里面去。
+
+			}
+		});
+		prettyPrint();
+	});
+	
+
+$(function(){
+		//图片删除后加载
+	$('#img_wrap').on('click','.pic_del', function(){
+		if(confirm('确认删除？')){
+						$.getJSON('{:U("picDel")}',{id:$(this).attr('myid'), linkid:"{$link_id}"}, function (d){
+							// console.log(d);
+							if(d.code==1){
+								var strs = '';
+								$.each(d.ret_lists, function(k,v){
+											strs +='<img src="__ROOT__/Attached/'+v.thumbs+'" style="width:80px;height:80px;" />'
+											strs +='<a href="javascript:;" class="layui-icon pic_del" myid="'+v.id+'">&#xe640;</a> &nbsp;';
+									});
+									$('#img_wrap').html(strs);
+							}
+						});
+
+		}
+	});
+
+	//上传
+		$('#uploadForm').ajaxForm({
+			dataType: 'json',  
+				success: function(data){
+						if(data.msg=='OK'){
+							var strs = '';
+							$.each(data.ret_lists, function(k,v){
+								strs +='<img src="__ROOT__/Attached/'+v.thumbs+'" style="width:80px;height:80px;" />'
+								strs +='<a href="javascript:;" class="layui-icon pic_del" myid="'+v.id+'">&#xe640;</a> &nbsp;';
+							});
+							$('#img_wrap').html(strs);
+						}else{
+							$('.tips').text(data.msg);
+						}
+				},
+				beforeSubmit:function(){
+				}
+			});  
+			
+			$('.go_up').click(function(){
+					$('#thumbs_hide').click();
+			});
+			
+			$('#thumbs_hide').change(function(){
+				$('#uploadForm').submit();
+			});
+
+
+//上传
+var myid;
+		$('#uploadForm2').ajaxForm({
+			dataType: 'json',  
+				success: function(data){
+						if(data.up_msg=='OK'){
+							data.up_msg = '上传成功！';
+							$('#img_wrap'+myid).html('<img src="__ROOT__/Attached/'+data.img_url+'" style="width:80px;height:80px;" />');
+							$('#pic'+myid).val(data.img_url);
+						}
+						
+						$('.tips'+myid).text(data.up_msg);
+				},
+				beforeSubmit:function(){
+				}
+			});  
+			
+			$('.go_up2').click(function(){
+				myid = $(this).attr('myid');
+					$('#thumbs_hide2').click();
+			});
+			
+			$('#thumbs_hide2').change(function(){
+				$('#uploadForm2').submit();
+			});
+			
+		//   //验证
+		// $("#fm1").validate({
+		// 	rules: {
+		// 		title: "required"
+		// 	  },
+		// 	   errorPlacement: function(error, element) {
+		// 	 		error.addClass('alert_tips');
+		// 			element.after('<span class="pos_rela alert_rela ver_mid"></span>');
+		// 			element.siblings('.alert_rela').append(error);
+		// 			error.width(error.html().length*12);
+		// 	}
+		//   });
+
+
+});  
+</script>
+</head>
+
+
+
+	<div class="x-body">
+			<form  class="layui-form" method="post" id="fm1">
+				<input type="hidden" name="id" value="{$res['id']}" />
+				<input type="hidden" name="type" value="{$_GET['type']}" />
+				<input type="hidden" name="cat_id" value="{$_GET['cid']}" />
+				<table class="tbl3 bg_f w_100 rad_10 mt_10 clr_79">
+					<tr><td style="width:100px;">标题</td><td>
+						<input name="title" autocomplete="off" class="layui-input" lay-verify="required"  value="{$res.title}" /></td></tr>
+					<tr><td style="width:100px;">描述</td><td><textarea  name="summary" class="layui-textarea">{$res.summary}</textarea></td></tr>
+
+	<!-- 				<tr><td style="width:100px;">库存</td><td>
+						<input lay-verify="required" autocomplete="off"  name="kucun" class="layui-input" value="{$res.kucun}" /></td></tr> -->
+					<tr><td style="width:100px;">选择分类</td><td>
+						<select name="fenlei_id"  id="fenlei_id"   lay-ignore style="height:35px;width:300px;" >
+							<option value="">请选择</option>
+							<foreach name="fenlei" item="v">
+								<option value="{$v.id}" <if condition="$v['id'] eq $res['fenlei_id']">selected</if> >{$v.name}</option>
+							</foreach>
+						</select>
+
+<!-- 						<select name="fenlei2_id" id="fenlei2_id" lay-ignore style="height:35px;width:300px;" >
+							<option value="">请选择</option>
+							<foreach name="fenlei2" item="v">
+								<option value="{$v.id}" <if condition="$res['fenlei2_id'] eq $v['id']">selected</if>>{$v.name}</option>
+							</foreach>
+						</select> -->
+					</td></tr>
+					<tr>
+							<td>商品属性</td>
+							<td>
+								<div id="prop_box">
+									<foreach name="shuxing" item="v">
+										<div class="prop_tr">
+											<input autocomplete="off" placeholder="颜色、尺寸等属性自由组合" 
+												name="color[]" value="{$v[0]}"  class="layui-input dis_ib" style="width:180px;" />
+											<input autocomplete="off" placeholder="价格" 
+												name="price[]"  value="{$v[1]}" class="layui-input dis_ib" style="width:100px;" />
+											<input autocomplete="off" placeholder="图片地址" 
+												name="price_shichang[]"  value="{$v[2]}" class="layui-input dis_ib" style="width:300px;" />
+											<input autocomplete="off" placeholder="起订量" 
+												name="price_chengben[]"  value="{$v[3]}" class="layui-input dis_n" style="width:100px;" />
+											<a href="#." class="del_tr">[-]</a>
+										</div>
+									</foreach>
+								</div>
+								<if condition="$fenlei['use_quan'] neq 1">
+									<a href="#." class="clr_9 add_prop">+增加属性（颜色、尺寸等属性自由组合-价格）</a>
+								</if>
+							</td>
+						</tr>
+						<tr>
+							<td>缩略图</td>
+							<td>
+								<span id="img_wrap2">
+									<if condition="$res.pic neq ''"><img src="__ROOT__/Attached/{$res.pic}" style="width:80px;height:80px;" /></if>
+								</span>
+								<span>
+									<input name="pic" id="pic2" type="hidden"  value="{$res.pic}" />
+									<input type="button" class="go_up2 layui-btn" myid="2" value="上传"  />
+									<span class="tips2">（格式：2M以内，jpg/png ）</span>
+								</span>
+							</td>
+						</tr>
+						
+
+						<tr><td >相册上传</td><td>
+							<div id="img_wrap">
+								<foreach name="xiangce" item="v">
+									<img src="__ROOT__/Attached/{$v.thumbs}" style="width:80px;height:80px;" />
+									<a href="javascript:;" class="layui-icon pic_del" myid="{$v.id}">&#xe640;</a> &nbsp;
+								</foreach>
+							</div>
+							<div>
+								<input name="thumbs" id="thumbs" type="hidden"  value="{$res.thumbs}" />
+								<input type="button" class="go_up layui-btn" value="多图上传"  />
+								<span class="tips">（格式：2M以内，jpg/png ）</span>
+							</div>
+						</td></tr>
+						<tr ><td>内容</td><td><textarea name="content"  class="htmltext" style="width:800px;height:500px;visibility:hidden;" >{$res.content}</textarea></td></tr>
+					<tr><td></td><td><input type="submit" value="保存" lay-submit lay-filter="formDemo" class="layui-btn" /></td></tr>
+				</table>
+			</form>
+			
+
+			<form style="display: none;"  id="uploadForm" enctype="multipart/form-data"  method="post" action="{:U('Tools/runUploadMulti', array('linkid'=>$link_id))}">
+					<input type="file" name="thumbs_hide[]" id="thumbs_hide"  multiple="multiple" />
+				</form>
+
+			<form style="display: none;" id="uploadForm2" enctype="multipart/form-data"  method="post" action="{:U('Tools/runUpload')}">
+				<input type="file" name="thumbs_hide" id="thumbs_hide2" />
+			</form>
+
+
+</div>
+
+
+<script>
+
+$('#fenlei_id').change(function(){
+	$.getJSON('{:U("Tools/getCat")}', {id:$(this).val()}, function(res){
+		console.log(res)
+		$('#fenlei2_id option:gt(0)').remove();
+			$.each(res, function(k, v){
+				$('#fenlei2_id').append('<option value="'+v.id+'">'+v.name+'</option>');
+			});
+		
+	});
+});
+
+$('#prop_box').on('click', '.del_tr', function(){
+	$(this).parent('.prop_tr').remove();
+})
+
+$('.add_prop').click(function(){
+	$('#prop_box').append(`<div class="prop_tr">
+									<input autocomplete="off" placeholder="颜色、尺寸等属性自由组合" name="color[]"  class="layui-input dis_ib" style="width:180px;" />
+									<input autocomplete="off" placeholder="会员价" name="price[]"  class="layui-input dis_ib" style="width:100px;" />
+									<input autocomplete="off" placeholder="图片地址" name="price_shichang[]"  class="layui-input dis_ib" style="width:300px;" />
+									<input autocomplete="off" placeholder="起订量" name="price_chengben[]"  class="layui-input dis_n" style="width:100px;" />
+									<a href="#." class="del_tr">[-]</a>
+								</div>`);
+});
+
+
+	layui.use('form', function(){
+	var form = layui.form;
+	
+	//监听提交
+	form.on('submit(formDemo)', function(data){
+		$.post("{:U('runEdit')}",$('#fm1').serialize(), function(d){
+			if(d.code == 1){
+				layer.alert("保存成功", {icon: 6},function () {
+					window.parent.location.reload();
+						var index = parent.layer.getFrameIndex(window.name);
+									//关闭当前frame
+									parent.layer.close(index);
+
+						});
+			}else{
+				alert(d.msg);
+			}
+		},'json');
+
+			return false;
+	});
+
+
+});
+</script>
+
+
+
+</body>
+</html>
+

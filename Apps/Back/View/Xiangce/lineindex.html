@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<include file="Public:header" />
+</head>
+
+	<div  class="x-body">
+		  <button id="add_click" class="layui-btn" > <i class="fa fa-plus-circle" aria-hidden="true"></i> 添加</button>
+		 <script>
+		 	$('#add_click').click(function(){
+		 		var aa = "{:U('add', array('cid'=>$_GET['cid'], 'fenlei_id'=>$_GET['fenlei_id']))}";
+		 		x_admin_show('添加内容', aa);
+		 	});
+		 </script>
+
+		 <div style="float:right;">
+			<form action="{:U('index')}" id="fms">
+				<input name="cid" value="{$_GET['cid']}" type="hidden" />
+				<input name="fenlei_id" value="{$_GET['fenlei_id']}" type="hidden" />
+	<!-- 			<select name="fenlei_id" style="width:200px;float: left;height:38px;">
+					<option value="">选择分类</option>
+					<foreach name="fenlei" item="v">
+						<option <if condition="$v['id'] eq $_GET['fenlei_id']">selected</if> value="{$v.id}">{$v.name}</option>
+					</foreach>
+				</select> -->
+				<input lay-verify="required" autocomplete="off"  name="key" id="key" placeholder="输入关键词" class="layui-input" style="width:200px;float: left;" />
+				<input type="submit" id="search_click" value="搜索" class="layui-btn" style="float: left;" />
+				<div style="clear: both;"></div>
+			</form>
+
+			<script>
+				$('#search_click').click(function(){
+					// if($('#key').val()==''){
+					// 	alert('请输入关键词');
+					// 	$('#key').focus();
+					// 	return false;
+					// }
+				});
+			</script>
+		</div>
+
+		<div style="clear: both;"></div>
+		 
+
+		<table class="tbl2 bg_f w_100 rad_10 mt_10 clr_79">
+			<thead>
+				<tr class="al_lt">
+					<th>ID</th>
+					<th>标题</th>
+					<!-- <th>分类</th> -->
+					<th>加入时间</th>
+					<!-- <th>代理列表</th> -->
+					<th>排序</th>
+					<th>推荐</th>
+					<th>活动</th>
+					<th>操作</th>
+				</tr>	
+			</thead>
+			<tbody>
+				<foreach name="lists" item="v">
+				<tr>
+					<td>{$v.id}</td>
+					<td >{$v.title}</td>
+<!-- 					<td>
+						<a href="{:U('Xiangce/index',['fenlei'=>$v['fenlei_id'], 'cid'=>$_GET['cid']])}">{$v.fenlei.name}</a> <br /> 
+						<a href="{:U('Xiangce/index',['fenlei2'=>$v['fenlei2_id'], 'cid'=>$_GET['cid']])}">{$v.fenlei2.name}</a> 
+					</td> -->
+					<td>{$v.add_time|date="Y-m-d H:i:s",###}</td>
+					<!-- <td><a href="#." my_url="{:U('daili',['id'=>$v['id']])}" class="clr_g daili_item">代理列表</a></td> -->
+					<td><input class="layui-input order_blur"  value="{$v.order_id}" myid="{$v.id}" style="width:50px;"/></td>
+					<td>
+						<if condition="$v.layer1 eq 1">
+							<a href="{:U('runLayer', ['id'=>$v['id'],'flag'=>'layer1'])}" class="clr_r">1层</a>
+						<else />
+							<a href="{:U('runLayer', ['id'=>$v['id'],'flag'=>'layer1'])}">1层</a>
+						</if>
+						|
+						<if condition="$v.layer2 eq 1">
+							<a href="{:U('runLayer', ['id'=>$v['id'],'flag'=>'layer2'])}" class="clr_r">2层</a>
+						<else />
+							<a href="{:U('runLayer', ['id'=>$v['id'],'flag'=>'layer2'])}">2层</a>
+						</if>
+						|
+						<if condition="$v.layer3 eq 1">
+							<a href="{:U('runLayer', ['id'=>$v['id'],'flag'=>'layer3'])}" class="clr_r">3层</a>
+						<else />
+							<a href="{:U('runLayer', ['id'=>$v['id'],'flag'=>'layer3'])}">3层</a>
+						</if>
+						|
+						<if condition="$v.layer4 eq 1">
+							<a href="{:U('runLayer', ['id'=>$v['id'],'flag'=>'layer4'])}" class="clr_r">4层</a>
+						<else />
+							<a href="{:U('runLayer', ['id'=>$v['id'],'flag'=>'layer4'])}">4层</a>
+						</if>
+						|
+						<if condition="$v.layer5 eq 1">
+							<a href="{:U('runLayer', ['id'=>$v['id'],'flag'=>'layer5'])}" class="clr_r">5层</a>
+						<else />
+							<a href="{:U('runLayer', ['id'=>$v['id'],'flag'=>'layer5'])}">5层</a>
+						</if>
+						|
+
+						<if condition="$v.is_recom eq 1">
+							<a href="{:U('runRecom', ['id'=>$v['id']])}" class="clr_r">末层</a>
+						<else />
+							<a href="{:U('runRecom', ['id'=>$v['id']])}">末层</a>
+						</if>
+		<!-- 				|
+						<if condition="$v.is_new eq 1">
+							<a href="{:U('runNew', ['id'=>$v['id']])}" class="clr_r">新品</a>
+						<else />
+							<a href="{:U('runNew', ['id'=>$v['id']])}">新品</a>
+						</if> -->
+					</td>
+					<td myid="{$v.id}">
+						<select style="height: 35px;" class="select_huodong">
+							<option value="">选择活动</option>
+							<foreach name="huodong" item="v2">
+								<option value="{$v2.id}" <if condition="$v['huodong_id'] eq $v2['id']">selected</if> >{$v2.title}</option>
+							</foreach>
+						</select>
+					</td>
+					<td>
+						<a href="javascript:;" my_url="{:U('edit', array('id'=>$v['id'], 'cid'=>$v['cat_id'], 'type'=>$_GET['type']))}" class="edit_item bg_g block_a " title="编辑" >
+							<i class="fa fa-pencil-square-o" aria-hidden="true"  style="font-size: 14px;color:#fff;"></i>
+						</a>
+						<a href="javascript:;" my_url="{:U('del', array('id'=>$v['id']))}"  class="del_item bg_r block_a " title="删除" >
+							<i class="fa fa-trash-o" aria-hidden="true" style="font-size: 14px;color:#fff;"></i>
+						</a>
+
+					</td>
+				</tr>
+				</foreach>
+			</tbody>
+		</table>
+		
+		<div class="pager mt_10">
+			{$page}
+		</div>
+	</div>
+
+
+
+
+<script>
+
+$('.select_huodong').change(function(){
+	console.log($(this).parents('td').attr('myid'))
+	$.getJSON('{:U("changeHuodong")}', {prod_id:$(this).parents('td').attr('myid'), huodong_id:$(this).val()}, function(d){
+		history.go(0)
+	})
+})
+
+	$('.daili_item').click(function(){
+		x_admin_show('代理列表',$(this).attr('my_url'));
+	});
+	$('.pingbi_item').click(function(){
+		x_admin_show('屏蔽区域',$(this).attr('my_url'));
+	});
+
+	$('.edit_item').click(function(){
+		x_admin_show('编辑',$(this).attr('my_url'));
+	});
+
+	$('.del_item').click(function(){
+		var aa = $(this);
+		layer.confirm('确认删除？', {icon: 3, title:'提示'}, function(index){
+			$.getJSON(aa.attr('my_url'), function(d){
+				if(d.code==1){
+					history.go(0);
+				}
+			});
+
+			layer.close(index);
+		});
+	});
+
+
+	$('.order_blur').blur(function(){
+		$.getJSON('{:U("runOrder")}',{id:$(this).attr('myid'), order_id:$(this).val()}, function(d){if(d.code==1)history.go(0);});
+	});	
+</script>
+
+</body>
+</html>
+

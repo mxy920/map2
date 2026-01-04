@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600">
+  <rect width="1000" height="600" fill="#ffffff"/>
+
+  <!-- 外框（可选） -->
+  <rect x="80" y="80" width="840" height="440" rx="18" ry="18"
+        fill="none" stroke="#d0d0d0" stroke-width="3"/>
+
+  <!-- 6 个拼图块（每个块 = 一个子 SVG 轮廓） -->
+  <!-- A -->
+  <path id="part-a"
+        d="M120 130
+           L390 130
+           Q420 160 390 190
+           L390 230
+           Q350 250 390 270
+           L390 350
+           L120 350
+           Q90 320 120 290
+           L120 130 Z"
+        fill="#f7f7f7" stroke="#8a8a8a" stroke-width="3"/>
+
+  <!-- B -->
+  <path id="part-b"
+        d="M410 130
+           L590 130
+           Q620 160 590 190
+           L590 270
+           Q560 300 590 330
+           L590 350
+           L410 350
+           Q380 320 410 290
+           L410 130 Z"
+        fill="#f7f7f7" stroke="#8a8a8a" stroke-width="3"/>
+
+  <!-- C -->
+  <path id="part-c"
+        d="M610 130
+           L880 130
+           L880 290
+           Q910 320 880 350
+           L610 350
+           Q580 320 610 290
+           L610 130 Z"
+        fill="#f7f7f7" stroke="#8a8a8a" stroke-width="3"/>
+
+  <!-- D -->
+  <path id="part-d"
+        d="M120 370
+           L390 370
+           Q420 400 390 430
+           L390 520
+           L120 520
+           Q90 490 120 460
+           L120 370 Z"
+        fill="#f7f7f7" stroke="#8a8a8a" stroke-width="3"/>
+
+  <!-- E -->
+  <path id="part-e"
+        d="M410 370
+           L590 370
+           Q620 400 590 430
+           L590 520
+           L410 520
+           Q380 490 410 460
+           L410 370 Z"
+        fill="#f7f7f7" stroke="#8a8a8a" stroke-width="3"/>
+
+  <!-- F -->
+  <path id="part-f"
+        d="M610 370
+           L880 370
+           Q910 400 880 430
+           L880 520
+           L610 520
+           Q580 490 610 460
+           L610 370 Z"
+        fill="#f7f7f7" stroke="#8a8a8a" stroke-width="3"/>
+
+  <!-- 标签（可删） -->
+  <g font-family="Arial" font-size="22" fill="#666">
+    <text x="240" y="250" text-anchor="middle">A</text>
+    <text x="500" y="250" text-anchor="middle">B</text>
+    <text x="740" y="250" text-anchor="middle">C</text>
+    <text x="240" y="460" text-anchor="middle">D</text>
+    <text x="500" y="460" text-anchor="middle">E</text>
+    <text x="740" y="460" text-anchor="middle">F</text>
+  </g>
+</svg>

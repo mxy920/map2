@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html >
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title></title>
+<meta name="keywords" content="" />
+<meta name="description" content="" />
+<script type="text/javascript" src="__PUBLIC__/js/jquery-1.11.1.min.js"></script>
+<script type="text/javascript" src="__PUBLIC__/js/swiper.min.js"></script>
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/swiper.min.css">
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/css.css" />
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/bootstrap.min.css" />
+<style>
+@media screen {
+  /* 屏幕样式规则 */
+
+  @media (min-width: 992px) {
+   	.da_sub_nav{position: absolute;top:30px;left:50px;z-index: 99;background: #f6e3d5;}
+  }
+
+  @media (max-width: 992px) {
+  	.xiao_100{width:100%;}
+
+  }
+}
+</style>
+
+</head>
+
+<body style="background: #f6e3d5;">
+
+	<include file="Public:top" />
+
+	<div class="container overh" style="max-width: 1200px;margin:0 auto;padding:0;">
+		<div class="swiper-container box1 ">
+			<div class="swiper-wrapper">
+				<foreach name="adv" item="v">
+					<div class="swiper-slide dis_f ali_ct jus_ct"><a href="{$v.url}"><img src="__ROOT__/Attached/{$v.thumbs}" class="w_100p dis_b" /></a></div>
+				</foreach>
+		
+			</div>
+			 <div class="swiper-pagination swiper-pagination-white"></div>
+		</div>
+
+<!-- 		<div class="swiper-container box11  d-block d-lg-none" >
+			<div class="swiper-wrapper">
+				<div class="swiper-slide dis_f ali_ct jus_ct"><a href="{$v.url}"><img src="__PUBLIC__/images/zjl/bann.jpg" class="max_w_100p dis_b" /></a></div>
+					<div class="swiper-slide  dis_f ali_ct jus_ct"><a href="{$v.url}"><img src="__PUBLIC__/images/zjl/bann.jpg" class="max_w_100p dis_b" /></a></div>
+					<div class="swiper-slide  dis_f ali_ct jus_ct"><a href="{$v.url}"><img src="__PUBLIC__/images/zjl/bann.jpg" class="max_w_100p dis_b" /></a></div>
+
+			</div>
+			 <div class="swiper-pagination swiper-pagination-white"></div>
+		</div> -->
+	</div>
+
+	<script>
+		var swiper = new Swiper('.box1', {
+				pagination: '.swiper-pagination',
+				paginationClickable: '.swiper-pagination',
+				nextButton: '.next1',
+				prevButton: '.prev1',
+				autoplay:3000,
+		});
+
+		var swiper = new Swiper('.box11', {
+				pagination: '.swiper-pagination',
+				paginationClickable: '.swiper-pagination',
+				nextButton: '.next11',
+				prevButton: '.prev11',
+				autoplay:3000,
+		});
+	</script>
+
+
+
+
+	<div class="container overh" style="padding:0;max-width:1200px;margin:0 auto;">
+		<div class="f_16 mt_20 f_wei " >What's New</div>
+		<div class="pad_10"></div>
+		<div class="row  " style="padding:0;margin:0 -8px;">
+			<foreach name="layer1" item="v">
+				<div class="col-6  col-lg-3" style="padding:7px;">
+					<div class="pad_10 bg_f " style="box-sizing: border-box;">
+						<a  href="{:U('Product/view',['id'=>$v['id']])}">
+							<img src="__ROOT__/Attached/{$v.pic}" style="width:100%;" />
+						</a>
+						<div class="f_14">
+							<div class="mt_10">{$v.title}</div>
+							<div class="dis_f ali_ct mt_5 ">Price: <div class="f_wei f_18">${$v.price}</div></div>
+							<div class="dis_f  ali_ct jus_bt mt_10 ">
+								<a style="background: #1066e6;padding:2px 10px;border-radius: 3px;color: #fff;" 
+									class="dis_b  f_12 text-decoration-none " href="{:U('Product/view',['id'=>$v['id']])}">View</a>
+								<div style="color: #1066e6;">Need Login</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</foreach>
+
+		</div>
+		<if condition="$adv2">
+			<div class="mt_20">
+				<a href="{$adv2.url}"><img src="__ROOT__/Attached/{$adv2.thumbs}" class="dis_b w_100p" /></a>
+			</div>
+		</if>
+		<div class="pad_10"></div>
+		<div class="row  " style="padding:0;margin:0 -8px;">
+			<foreach name="layer2" item="v">
+				<div class="col-6  col-lg-3" style="padding:7px;">
+					<div class="pad_10 bg_f " style="box-sizing: border-box;">
+					<a  href="{:U('Product/view',['id'=>$v['id']])}">
+						<img src="__ROOT__/Attached/{$v.pic}" style="width:100%;" />
+					</a>
+						<div class="f_14">
+							<div class="mt_10">{$v.title}</div>
+							<div class="dis_f ali_ct mt_5">Price: <div class="f_wei f_18">${$v.price}</div></div>
+							<div class="dis_f  ali_ct jus_bt mt_10 ">
+								<a style="background: #1066e6;padding:2px 10px;border-radius: 3px;color: #fff;" 
+									class="dis_b  f_12 text-decoration-none " href="{:U('Product/view',['id'=>$v['id']])}">View</a>
+								<div style="color: #1066e6;">Need Login</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</foreach>
+		</div>
+
+		<if condition="$adv3">
+			<div class="mt_20">
+				<a href="{$adv3.url}"><img src="__ROOT__/Attached/{$adv3.thumbs}" class="dis_b w_100p" /></a>
+			</div>
+		</if>
+		<div class="pad_10"></div>
+		<div class="row  " style="padding:0;margin:0 -8px;">
+			<foreach name="layer3" item="v">
+				<div class="col-6  col-lg-3" style="padding:7px;">
+					<div class="pad_10 bg_f " style="box-sizing: border-box;">
+					<a  href="{:U('Product/view',['id'=>$v['id']])}">
+						<img src="__ROOT__/Attached/{$v.pic}" style="width:100%;" />
+					</a>
+						<div class="f_14">
+							<div class="mt_10">{$v.title}</div>
+							<div class="dis_f ali_ct mt_5">Price: <div class="f_wei f_18">${$v.price}</div></div>
+							<div class="dis_f  ali_ct jus_bt mt_10 ">
+								<a style="background: #1066e6;padding:2px 10px;border-radius: 3px;color: #fff;" 
+									class="dis_b  f_12 text-decoration-none " href="{:U('Product/view',['id'=>$v['id']])}">View</a>
+								<div style="color: #1066e6;">Need Login</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</foreach>
+		</div>
+
+		<if condition="$adv4">
+			<div class="mt_20">
+				<a href="{$adv4.url}"><img src="__ROOT__/Attached/{$adv4.thumbs}" class="dis_b w_100p" /></a>
+			</div>
+		</if>
+		<div class="pad_10"></div>
+		<div class="row  " style="padding:0;margin:0 -8px;">
+			<foreach name="layer4" item="v">
+				<div class="col-6  col-lg-3" style="padding:7px;">
+					<div class="pad_10 bg_f " style="box-sizing: border-box;">
+					<a  href="{:U('Product/view',['id'=>$v['id']])}">
+						<img src="__ROOT__/Attached/{$v.pic}" style="width:100%;" />
+					</a>
+						<div class="f_14">
+							<div class="mt_10">{$v.title}</div>
+							<div class="dis_f ali_ct mt_5">Price: <div class="f_wei f_18">${$v.price}</div></div>
+							<div class="dis_f  ali_ct jus_bt mt_10 ">
+								<a style="background: #1066e6;padding:2px 10px;border-radius: 3px;color: #fff;" 
+									class="dis_b  f_12 text-decoration-none " href="{:U('Product/view',['id'=>$v['id']])}">View</a>
+								<div style="color: #1066e6;">Need Login</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</foreach>
+		</div>
+
+		<if condition="$adv5">
+			<div class="mt_20">
+				<a href="{$adv5.url}"><img src="__ROOT__/Attached/{$adv5.thumbs}" class="dis_b w_100p" /></a>
+			</div>
+		</if>
+		<div class="pad_10"></div>
+		<div class="row  " style="padding:0;margin:0 -8px;">
+			<foreach name="layer5" item="v">
+				<div class="col-6  col-lg-3" style="padding:7px;">
+					<div class="pad_10 bg_f " style="box-sizing: border-box;">
+					<a  href="{:U('Product/view',['id'=>$v['id']])}">
+						<img src="__ROOT__/Attached/{$v.pic}" style="width:100%;" />
+					</a>
+						<div class="f_14">
+							<div class="mt_10">{$v.title}</div>
+							<div class="dis_f ali_ct mt_5">Price: <div class="f_wei f_18">${$v.price}</div></div>
+							<div class="dis_f  ali_ct jus_bt mt_10 ">
+								<a style="background: #1066e6;padding:2px 10px;border-radius: 3px;color: #fff;" 
+									class="dis_b  f_12 text-decoration-none " href="{:U('Product/view',['id'=>$v['id']])}">View</a>
+								<div style="color: #1066e6;">Need Login</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</foreach>
+		</div>
+
+
+		<div class="f_16 mt_20 f_wei dis_f jus_bt ali_ct " >
+			<div>Best Sellers</div>
+			<a href="{:U('Product/index')}" class="text-decoration-none mt_10" style="color:#999;font-weight: normal;">more >></a>
+		</div>
+		<div class="pad_10"></div>
+		<div class="row  " style="padding:0;margin:0 -8px;">
+			<foreach name="recom" item="v">
+				<div class="col-6  col-lg-3" style="padding:7px;">
+					<div class="pad_10 bg_f " style="box-sizing: border-box;">
+					<a  href="{:U('Product/view',['id'=>$v['id']])}">
+						<img src="__ROOT__/Attached/{$v.pic}" style="width:100%;" />
+					</a>
+						<div class="f_14">
+							<div class="mt_10">{$v.title}</div>
+							<div class="dis_f ali_ct mt_5">Price: <div class="f_wei f_18">${$v.price}</div></div>
+							<div class="dis_f  ali_ct jus_bt mt_10 ">
+								<a style="background: #1066e6;padding:2px 10px;border-radius: 3px;color: #fff;" 
+									class="dis_b  f_12 text-decoration-none " href="{:U('Product/view',['id'=>$v['id']])}">View</a>
+								<div style="color: #1066e6;">Need Login</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</foreach>
+		</div>
+
+
+	</div>
+
+	<div class="padt_40"></div>
+	<include file="Public:footer" />
+
+
+
+</body>
+
+
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<include file="Public:header" />
+	<style type="text/css">
+		.expand_ul{margin-left:24px;line-height: 24px;}
+		.li_click{display: inline-block;font-size: 14px;color:#666;}
+	</style>
+</head>
+<body>
+	<div  class="pad_20">
+		<div>
+			<form id="fm1">
+				<input name="key" id="key" class="border1 pad_5 f_14" autocomplete="off" placeholder="登录名" /><input class="border1 pad_5 f_14 bg_g clr_f" 
+					type="submit" value="搜索" />
+			</form>
+		</div>
+		<div class="f_14 clr_6 mt_20">{$root_user['username']}</div>
+		<ul class="expand_ul">
+			<foreach name="layer1_user" item="v">
+				<li>
+					<div class="li_click " id="u_{$v.username}" my_code="{$v.my_invite_code}" >
+						<if condition="$v.count gt 0">
+							<i class="fa fa-plus-square"></i> 
+						<else />
+							<i class="fa fa-minus-square"></i> 
+						</if>
+						{$v['username']}-{$v.daili_text}
+					</div>
+					<div class="sub dis_n"></div>
+				</li>
+			</foreach>
+		</ul>
+
+
+		<script type="text/javascript">
+
+		var search = false;
+			$('#fm1').submit(function(e){
+				search = true;
+				e.preventDefault();
+				if($('#key').val()==''){
+					alert('不能为空');
+					return false;
+				}
+
+				$.getJSON('{:U("search")}', {key:$('#key').val().trim()}, function(d){
+					console.log(d);
+
+
+					$.each(d.lists, function(k,v){
+						setTimeout(function(){
+							$('#u_'+v.username).click();
+						},150*(k+1));
+
+						//最后高亮关键词
+						setTimeout(function(){
+							$('#u_'+$('#key').val().trim()).css('background','yellow');
+						},150*(d.count+1));
+
+					});
+				});
+
+
+			});
+
+			$('.expand_ul').on('click', '.li_click', function(){
+				var that = $(this);
+				$.getJSON("{:U('getSon')}", {code:$(this).attr('my_code')}, function(d){
+					// console.log(d);
+					if(d.code==1){
+						var str='<ul class="expand_ul">';
+						$.each(d.lists, function(k,v){
+							str+='<li ><div class="li_click" id="u_'+v.username+'"  my_code="'+v.my_invite_code+'">'
+							if(v.count > 0){
+								str+='<i class="fa fa-plus-square"></i> '
+							}else{
+								str+='<i class="fa fa-minus-square"></i> '
+							}
+							str+=v.username+'-'+v.daili_text+'</div><div class="sub dis_n"></div></li>';
+							
+						});
+						str+='</ul>';
+						// console.log(str);
+						that.siblings('.sub').html(str);
+						if(search==false){
+							that.siblings('.sub').toggle();
+							if(that.find('i').hasClass('fa-plus-square')){
+								that.find('i').removeClass('fa-plus-square').addClass('fa-minus-square');
+							}else if(that.find('i').hasClass('fa-minus-square')){
+								that.find('i').removeClass('fa-minus-square').addClass('fa-plus-square');
+							}
+						}else{
+							that.siblings('.sub').show();
+							that.find('i').removeClass('fa-plus-square').addClass('fa-minus-square');
+						}
+
+						search = false;
+						
+					}
+				});
+			});
+
+		</script>
+	</div>
+</body>
+</html>

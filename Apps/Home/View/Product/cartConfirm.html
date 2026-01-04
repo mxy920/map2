@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>{$res.title}</title>
+<meta name="keywords" content="" />
+<meta name="description" content="" />
+<script type="text/javascript" src="__PUBLIC__/js/jquery-1.11.1.min.js"></script>
+<script type="text/javascript" src="__PUBLIC__/js/swiper.min.js"></script>
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/swiper.min.css">
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/css.css" />
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/bootstrap.min.css" />
+
+<link href="__PUBLIC__/css/swiper-bundle.min.css" rel="stylesheet" type="text/css">
+
+<script src="__PUBLIC__/js/swiper-bundle.min.js"></script>
+<style>
+@media screen {
+  /* 屏幕样式规则 */
+
+  @media (min-width: 992px) {
+   	.da_sub_nav{position: absolute;top:30px;left:50px;z-index: 99;background: #f6e3d5;}
+  }
+
+  @media (max-width: 992px) {
+  	.xiao_100{width:100%;}
+
+  }
+}
+</style>
+<style type="text/css">
+	.tbl_cart td{padding:20px;border:1px solid #eee;}
+	.tbl_detail td{padding:10px;border:1px solid #eee;}
+</style>
+</head>
+<body>
+
+<include file="Public:top2" />
+
+
+<div class="body" >
+	<div class="bg_f2"><div class="f_14 padt_10 container">Home > Cart</div></div>
+		<div class="container ">
+			<form id="fm1">
+				<table  style=" width: 100%;" class="mt_30 tbl_cart">
+					<tr class="bg_e">
+						<th style="width: 150px;"></th>
+						<th>Product</th>
+			<!-- 			<th>Type</th>
+						<th>Price</th> -->
+						<th>Quantity</th>
+						<th>Subtotal</th>
+					</tr>
+					<foreach name="lists" item="v" key="k">
+						<tr>
+							<td><a href="{:U('Product/view',['id'=>$v['prod_id']])}" target="_blank">
+								<img style="max-width:100px;max-height: 100px;width:100%;"  src="__ROOT__/Attached/{$v.thumbs}" class="dis_b" /></a></td>
+							<td class="f_16">{$v.title}<br />{$v.guige}<br />{$v.price}</td>
+			<!-- 				<td>{$v.guige}</td>
+							<td>{$v.price}</td> -->
+							<td>{$v.count}</td>
+							<td>${$v.sub_total}</td>
+						</tr>
+					</foreach>
+				</table>
+
+
+				<table style="width:100%;border:1px solid;" class="tbl_detail mt_40">
+					<tr><td style="width: 200px;">First name <span class="clr_r">*</span></td><td>
+						<input autocomplete="off" name="first_name" id="first_name"  class="border1 pad_10"   /></td></tr>
+					<tr><td>Last name <span class="clr_r">*</span></td><td>
+						<input autocomplete="off" name="last_name" id="last_name"   class="border1 pad_10"  /></td></tr>
+					<tr><td>Country / Region <span class="clr_r">*</span></td><td>
+						<input autocomplete="off" name="country" id="country"   class="border1 pad_10"  /></td></tr>
+					<tr><td>Street address <span class="clr_r">*</span></td><td>
+						<input autocomplete="off" 
+							name="street" id="street" placeholder="House number and street name" class="border1 pad_10"  />
+						<input autocomplete="off" 
+							name="address" id="address" placeholder="Apartment, suite, unit, etc. (optional)" class="border1 pad_10 mt_10"  />
+					</td></tr>
+					<tr><td>Town / City <span class="clr_r">*</span></td><td>
+						<input autocomplete="off" name="city" id="city"  class="border1 pad_10"  /></td></tr>
+					<tr><td>State / County <span class="clr_r">*</span></td><td>
+						<input autocomplete="off" name="county" id="county"  class="border1 pad_10"  /></td></tr>
+					<tr><td>Postcode / ZIP <span class="clr_r">*</span></td><td>
+						<input autocomplete="off" name="postcode" id="postcode" class="border1 pad_10"  /></td></tr>
+					<tr><td>Phone <span class="clr_r">*</span></td><td>
+						<input autocomplete="off" name="phone" id="phone" class="border1 pad_10"  /></td></tr>
+					<tr><td>Email address <span class="clr_r">*</span></td><td>
+						<input autocomplete="off" name="email" id="email" class="border1 pad_10"  /></td></tr>
+					<tr class="password_tr dis_n"><td>Password  </td><td>
+						<input autocomplete="off" name="password" id="password" type="password" class="border1 pad_10"  /></td></tr>
+
+						<if condition="$session_user.id  gt 0">
+						<else />
+							<tr><td colspan="2"><label id="check_account_label">
+								<input autocomplete="off" type="checkbox" id="check_account"  /> Create an account? (Please input password )</label>
+								<input autocomplete="off" type="hidden" name="is_account" id="is_account" value="0" />
+							</td></tr>
+						</if>
+				</table>
+
+				<div class="dis_f jus_end mt_30">
+					<div class="clr_r f_30 "><span class="clr_9 f_16">Total:</span>
+						<span id="total_sum">${$total} <input type="hidden" name="price_all" value="{$total}"></span></div>
+					<input type="submit" class="pad_1020 bg_r clr_f  border0 f_16 ml_40 pointer rad5" value="Checkout">
+				</div>
+			</form>
+		</div>
+
+		<div class="pad_30"></div>
+	</div>
+	
+	
+</div>
+
+<script type="text/javascript">
+$('#check_account_label').click(function(){
+	if($('#check_account').prop('checked')){
+		$('.password_tr').show();
+		$('#is_account').val(1)
+	}else{
+		$('.password_tr').hide();
+		$('#is_account').val(0)
+	}
+});
+
+	$('#fm1').submit(function(e){
+		e.preventDefault();
+		var kong = 0;
+		$('.tbl_detail input[type!=password]').each(function(){
+			if($(this).val()==''){
+				kong = 1;
+				return false;
+			}
+		});
+
+		if(kong == 1){
+			alert('Required fields cannot be empty');
+			return false;
+		}
+
+		if(!/^\w+((-\w+)|(\.\w+))*\@[A-Za-z0-9]+((\.|-)[A-Za-z0-9]+)*\.[A-Za-z0-9]+$/.test($('#email').val())){
+			alert('Email address error');
+			return false;
+		}
+
+
+		if($('#is_account').val()==1 && $('#password').val()==''){
+			alert('Please input password');
+			return false;
+		}
+
+		$.post('{:U("checkOut")}', $('#fm1').serialize(), function(d){
+			console.log(d)
+			// alert(d.msg);
+			if(d.code==1){
+				// location.href='{:U("Index/index")}';
+				location.href=d.url;
+			}
+			
+		},'json');
+	});
+</script>
+
+
+
+
+<include file="Public:footer" />
+<script src="__PUBLIC__/images/wow.min.js"></script>
+<script src="__PUBLIC__/images/index.js" id="js" page="home"></script>
+<script src="__PUBLIC__/images/Site_Common.js"  page="home"></script>
+
+
+
+
+
+
+
+</body></html>

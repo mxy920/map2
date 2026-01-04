@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html >
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>{$res.title}</title>
+<meta name="keywords" content="" />
+<meta name="description" content="" />
+<script type="text/javascript" src="__PUBLIC__/js/jquery-1.11.1.min.js"></script>
+<script type="text/javascript" src="__PUBLIC__/js/swiper.min.js"></script>
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/swiper.min.css">
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/css.css" />
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/bootstrap.min.css" />
+<script charset="utf-8" src="__PUBLIC__/js/jquery.form.js"></script>
+<link href="__PUBLIC__/css/swiper-bundle.min.css" rel="stylesheet" type="text/css">
+
+<script src="__PUBLIC__/js/swiper-bundle.min.js"></script>
+<style>
+@media screen {
+  /* 屏幕样式规则 */
+
+  @media (min-width: 992px) {
+   	.da_sub_nav{position: absolute;top:30px;left:50px;z-index: 99;background: #f6e3d5;}
+  }
+
+  @media (max-width: 992px) {
+  	.xiao_100{width:100%;}
+
+  }
+}
+</style>
+
+<style>
+.tbl_can td{border:1px solid #ccc;padding:10px;}
+
+.mySwiper {
+	height: 140px;
+	box-sizing: border-box;
+	padding: 10px 0;
+}
+
+.mySwiper .swiper-slide {
+	opacity: 0.4;
+}
+
+.mySwiper .swiper-slide-thumb-active {
+	opacity: 1;
+}
+
+.swiper-slide img {
+	display: block;
+	width: 115px;
+	height: 115px;
+	object-fit: cover;
+}
+.gallery-thumbs .swiper-slide-active {
+opacity: 1;
+}
+
+.content_box img{width:100%;}
+</style>
+
+</head>
+
+<body style="background: #f7f7f7;">
+
+	<include file="Public:top2" />
+
+
+	
+	
+
+
+	<div class="container overh" style="padding:0;max-width:1200px;margin:0 auto;">
+		<div class="f_14 mt_20">
+			<a href="{:U('Index/index')}" style="color:#333;">Home</a> > <a  style="color:#333;" href="{:U('Product/index')}">Products</a>
+				> {$nav_view} {$res.title}
+		</div>
+
+		<div class="bg_f mt_20 row">
+			
+			<div class="col-12 col-lg-5" >
+				<div  class="swiper mySwiper2">
+					<div class="swiper-wrapper" id="big_pic">
+						<foreach name="res['thumbs']" item="v">
+							<div class="swiper-slide">
+								<img src="__ROOT__/Attached/{$v.thumbs}" style="width:100%;max-width: 520px;max-height:520px;height: 100%; " />
+							</div>
+						</foreach>
+					
+					</div>
+					<div class="swiper-button-next"></div>
+					<div class="swiper-button-prev"></div>
+				</div>
+				<div thumbsSlider="" class="swiper mySwiper">
+					<div class="swiper-wrapper  suoluetu_box"  id="small_pic">
+						<foreach name="res['thumbs']" item="v">
+							<div class="swiper-slide slt_box">
+								<img src="__ROOT__/Attached/{$v.thumbs}" />
+							</div>
+						</foreach>
+					</div>
+				</div>
+
+				<script>
+							var swiper = new Swiper(".mySwiper", {
+								loop: true,
+								spaceBetween: 10,
+								slidesPerView: 4,
+								freeMode: true,
+								watchSlidesProgress: true,
+							});
+							var swiper2 = new Swiper(".mySwiper2", {
+								loop: true,
+								spaceBetween: 10,
+								navigation: {
+									nextEl: ".swiper-button-next",
+									prevEl: ".swiper-button-prev",
+								},
+								thumbs: {
+									swiper: swiper,
+								},
+							});
+						</script>
+			</div>
+
+			<div class="col-12 col-lg-7">
+				<div class="padl_20">
+					<div class="f_30 borderbot1 padt_20">{$res.title}</div>
+					<div class="f_14 mt_20">{$res.summary|str_replace=PHP_EOL,'<br />',###}</div>
+					<div class="f_32 clr_r mt_20">$<span class="guige_price">{$guige[0]['guige_price']}</span></div>
+					<div class="dis_f ali_ct f_14 mt_10 flex_w guige_box">
+						<foreach name="guige" item="v" key="k">
+							<if condition="$k eq 0">
+								<div class="pointer border1 rad5  f_14 pad_10 mr_10 clr_f bg_b mt_10" 
+									myPrice="{$v.guige_price}" guige_text="{$v.guige_text}" img_url="{$v.img_url}">
+									<img src="{$v.img_url}" style="width:30px;height: 30px;" /> {$v.guige_text}</div>
+							<else />
+								<div class="pointer border1 rad5  f_14 pad_10 mr_10 mt_10" 
+									myPrice="{$v.guige_price}" guige_text="{$v.guige_text}" img_url="{$v.img_url}">
+									<img src="{$v.img_url}" style="width:30px;height: 30px;" /> {$v.guige_text}</div>
+							</if>
+						</foreach>
+					</div>
+					
+					<div class="dis_f ali_ct mt_20">
+						<div class="pad_1020 rad_5 f_14 clr_f bg_r pointer dis_f ali_ct add_cart_click">
+							<img src="__PUBLIC__/images/zjl/cart.png" /> <div class="ml_10">Add to cart</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>	
+
+
+<div class="mask_bg  dis_n " id="guige_img_mask">
+<div class="dis_f ali_ct jus_ct flex_col">
+	<img src="" id="guige_img" class="dis_b" style="margin-top:10vh;max-width:500px;width:100%;" />
+	<div class="f_60 clr_f" id="guige_img_mask_close">&times;</div>
+</div>
+</div>
+
+<form id="fm1">
+	<input type="hidden" name="title" id="title" value="{$res.title}" />
+	<input type="hidden" name="prod_id" id="prod_id" value="{$res.id}" />
+	<input type="hidden" name="thumbs" id="thumbs" value="{$res.pic}" />
+	<input type="hidden" name="guige" id="guige"  value="{$guige[0]['guige_text']}" />
+	<input type="hidden" name="price" id="price" value="{$guige[0]['guige_price']}" />
+	<input type="hidden" name="thumbs" id="img_url" value="{$guige[0]['img_url']}" />
+</form>
+
+
+	<script type="text/javascript">
+	$('.add_cart_click').click(function(){
+		$.post('{:U("addCart")}', $('#fm1').serialize(), function(d){
+			console.log(d)
+			if(d.code==1){
+				location.href='{:U("cart")}';
+			}
+		},'json');
+	});
+
+
+	$('#guige_img_mask_close').click(function(){
+		$('#guige_img_mask').fadeOut();
+	});
+
+		$('.guige_box>div').click(function(){
+			var url =  $(this).attr('img_url')
+			console.log(url)
+
+
+			key = 0;
+			$('#small_pic>div').each(function(k,v){
+				var aa =  $(this).find('img').attr("src")
+				aa = aa.substr(aa.indexOf('thumbs'));
+
+
+				if(url.indexOf(aa) > -1){
+					console.log(aa)
+					console.log(k)
+					key = k
+					return false
+				}
+				
+			});
+
+			swiper.slideTo(key)
+			swiper2.slideTo(key)
+			// $('#guige_img_mask').fadeIn();
+			// $('#guige_img').attr('src', $(this).attr('img_url'))
+			$('.suoluetu_box>.slt_box').eq($(this).index()).on('click')
+			$('.guige_price').text($(this).attr('myPrice'));
+			$('#guige').val($(this).attr('guige_text'));
+			$('#price').val($(this).attr('myPrice'));
+			$('#img_url').val($(this).attr('img_url'));
+
+			$(this).addClass('bg_b clr_f');
+			$(this).siblings().removeClass('bg_b clr_f');
+		});
+	</script>
+		<div class="bg_f mt_30 padl_20">
+			<div class="row" style="margin:0;">
+				<div class="col-12 col-lg-9 content_box" style="padding:0;">
+					{$res.content}
+				</div>
+
+				<div class="col-12 col-lg-3"  style="padding-right: 0;">
+					<foreach name="layer1" item="v">
+						<div class="dis_f mt_20   ">
+							<a href="{:U('Product/view',['id'=>$v['id']])}">
+								<img src="__ROOT__/Attached/{$v.pic}" class="dis_b" style="width: 100%;max-width: 90px;" />
+							</a>
+							<div class="f_14 ml_15   overh flex1">
+								<div class=" f_wei ellipsis1 ">{$v.title}</div>
+								<div class="dis_f ali_ct mt_10">Price: <div class="f_wei f_18">${$v.price}</div></div>
+								<div class="dis_f  ali_ct  mt_10 jus_bt">
+									<a style="background: #1066e6;padding:2px 10px;border-radius: 3px;color: #fff;" 
+										class="dis_b  f_12 text-decoration-none " href="{:U('Product/view',['id'=>$v['id']])}">View</a>
+									<div style="color: #1066e6;">Need Login</div>
+								</div>
+							</div>
+						</div>
+					</foreach>
+
+					<div class="pad_20"></div>
+
+
+				</div>
+			</div>
+
+			
+			<foreach name="msg" item="v">
+				<div class="f_14 borderbot1 padt_10">
+					<div class=" dis_f ali_ct">
+						<!-- <div class="mr_10">{$v.title} </div> -->
+						<foreach name="v.star_arr" item="v2">
+							<img src="__PUBLIC__/images/zjl/star2.png" class="mr_10" style="max-width: 20px;width: 100%;" />
+						</foreach>
+
+						<div class="f_14 clr_9">{$v.add_time|date="Y-m-d H:i:s",###}</div>
+					</div>
+					
+					<div class="mt_10">
+						<foreach name="v.thumbs" item="v2">
+							<a href="__ROOT__/Attached/{$v2.thumbs}" target="_blank"><img src="__ROOT__/Attached/{$v2.thumbs}" style="width:60px;height: 60px;" /></a>&nbsp;
+						</foreach>
+					</div>
+					
+					<div class="mt_10">{$v.content}</div>
+				</div>
+			</foreach>
+
+			<div class="padt_40">
+			<form  id="fm_msg">
+				<input type="hidden" name="uid" value="{$session_user.id}" />
+				<input type="hidden" name="prod_title" value="{$res.title}" />
+				<input type="hidden" name="prod_id" value="{$res.id}" />
+				<input type="hidden" name="star" id="start" />
+				<input type="hidden" name="link_id" id="link_id" value="{$link_id}" />
+				<div class="img_box">
+					<img src="__PUBLIC__/images/zjl/star.png" index="0"  class="mr_10" style="max-width: 30px;width: 100%;" />
+					<img src="__PUBLIC__/images/zjl/star.png" index="1" class="mr_10" style="max-width: 30px;width: 100%;" />
+					<img src="__PUBLIC__/images/zjl/star.png" index="2" class="mr_10" style="max-width: 30px;width: 100%;" />
+					<img src="__PUBLIC__/images/zjl/star.png" index="3" class="mr_10" style="max-width: 30px;width: 100%;" />
+					<img src="__PUBLIC__/images/zjl/star.png" index="4" class="mr_10" style="max-width: 30px;width: 100%;" />
+				</div>
+
+				<div class="mt_10">
+					<div id="img_wrap"></div>
+					<div class="mt_10">
+						<input name="thumbs" id="thumbs" type="hidden"  />
+						<input type="button" class="go_up bg_b clr_f border0 pad_510 rad5" style="background: #f19b29;" value="Upload pictures"  />
+					</div>
+				</div>
+				<!-- <input name="title" id="title_msg" class="dis_b border1 pad_10" placeholder="title" /> -->
+				<textarea name="content" id="content" class="dis_b border1 pad_10 mt_20" style="width:100%;max-width: 500px;" placeholder="content"></textarea>
+				<input value="submit"  type="submit" class="bg_b clr_f border0 pad_1020 rad5 mt_10" />
+			</form>
+			</div>
+		</div>
+<form style="display: none;" id="uploadForm" enctype="multipart/form-data"  method="post" action="{:U('Tools/runUploadMulti', array('linkid'=>$link_id,'prod_id'=>$res['id']))}">
+	<input type="file" name="thumbs_hide[]" id="thumbs_hide" multiple="multiple" />
+</form>
+		<script>
+
+$('#uploadForm').ajaxForm({
+			dataType: 'json',  
+				success: function(data){
+					console.log(data);
+						if(data.msg=='OK'){
+							var strs = '';
+							$.each(data.ret_lists, function(k,v){
+								strs +='<img src="__ROOT__/Attached/'+v.thumbs+'" style="width:60px;height:60px;" />&nbsp;'
+								// strs +='<a href="javascript:;" class="layui-icon pic_del" myid="'+v.id+'">&#xe640;</a> &nbsp;';
+							});
+							$('#img_wrap').html(strs);
+						}else{
+							$('.tips').text(data.msg);
+						}
+						
+						
+				},
+				beforeSubmit:function(){
+				}
+			});  
+			
+			$('.go_up').click(function(){
+					$('#thumbs_hide').click();
+			});
+			
+			$('#thumbs_hide').change(function(){
+				$('#uploadForm').submit();
+			});
+
+
+
+		$('.img_box img').click(function(){
+			var index = $(this).attr('index')
+			$('.img_box img').each(function(k, v){
+				if(k<=index){
+					$(this).attr('src' , '__PUBLIC__/images/zjl/star2.png')
+				}else{
+					$(this).attr('src' , '__PUBLIC__/images/zjl/star.png')
+				}
+			});
+
+			$('#start').val(index)
+		});
+
+			$('#fm_msg').submit(function(e){
+				e.preventDefault();
+				if($('#start').val() == ''){
+					alert('Please select star rating');
+					return false;
+				}
+				if($('#content').val() == ''){
+					alert('content is not null');
+					return false;
+				}
+
+				$.post('{:U("Msg/runMsg")}', $('#fm_msg').serialize(), function(d){
+					alert('OK, Content review in progress')
+					if(d.code == 1){
+						history.go(0);
+					}
+				},'json');
+			});
+		</script>
+
+
+	</div>
+
+	<div class="padt_40"></div>
+	<include file="Public:footer" />
+
+
+
+</body>
+
+
+</html>

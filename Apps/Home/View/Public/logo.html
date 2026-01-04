@@ -1,0 +1,71 @@
+<div class="bg_f">
+	<div class="container overh" style="max-width: 1200px;margin:0 auto;">
+		<div class="row" style="margin:0;">
+			<div class="col-12 col-lg-2  dis_f ali_ct jus_ct" >
+				<a href="{:U('Index/index')}"><img src="__PUBLIC__/images/logo.png" style="max-width: 120px;" /></a>
+			</div>
+
+			<div class="col col-lg-10 dis_f flex_col ali_end padt_20 ">
+				<div class="dis_f ali_ct  row  xiao_100" style="margin:0;" >
+					<div  class="dis_f ali_ct col-12 col-lg-6  jus_ct">
+						<img src="__PUBLIC__/images/zjl/tel.png" class="dis_b mr_10" />WhatsApp:{$setting['whatsapp']['value']}
+					</div>
+
+					<div  class="dis_f ali_ct   col-12 col-lg-6  jus_ct">
+						<img src="__PUBLIC__/images/zjl/mail.png" class="dis_b mr_10" />Email:{$setting['email']['value']}
+					</div>
+				</div>
+
+				<div class="dis_f ali_ct  mt_30  row xiao_100" style="margin:0;">
+					<div class="dis_f ali_ct jus_ct col-12 col-lg-7  mt_20 " style="padding:0;width:500px;">
+						<input style="border:1px solid #1d1d1d;width: 400px;" placeholder="Products name" class="pad_5 f_14"  name="key" id="key"  />
+						<input type="button" value=" SEARCH " class="bg_0 clr_f f_14 pad_5 " style="border:1px solid #000;"  id="search_click" />
+					</div>
+
+
+					<script>
+						$('#search_click').click(function(){
+							if($('#key').val() == ''){
+								alert('Please enter keywords');
+								return false;
+							}
+
+							location.href='{:U("Product/index")}?key='+$('#key').val();
+						});
+					</script>
+					<div class="f_14 dis_f ali_ct jus_ct  col-12 col-lg-5 mt_20"  style="line-height: 16px;">
+						<div  class="dis_f ali_ct ">
+							<a href='{:U("Product/cart")}' class="text-decoration-none dis_f ali_ct " style="color: #333;">
+								<img src="__PUBLIC__/images/zjl/cart2.png" class="dis_b mr_10" />Cart
+							</a>
+						</div>
+		<!-- 				<div  class="dis_f ali_ct ml_20" >
+							<img src="__PUBLIC__/images/zjl/heart2.png" class="dis_b mr_10" />Wish<br />List
+						</div> -->
+						<div  class="dis_f ali_ct ml_20">
+							<a href='{:U("Center/index")}' class="text-decoration-none dis_f ali_ct " style="color: #333;">
+								<img src="__PUBLIC__/images/zjl/orders.png" class="dis_b mr_10" />Orders
+							</a>
+						</div>
+						<div  class="ml_20" >
+							<a href='{:U("Center/index")}' class="text-decoration-none dis_f ali_ct " style="color: #333;">
+								<img src="__PUBLIC__/images/zjl/user.png" class="dis_b mr_10" />My Account
+							</a>
+						</div>
+
+						<if condition="$session_user.id gt 0">
+							<a href='{:U("Passport/logoff")}' class="text-decoration-none dis_f ali_ct ml_20" >
+								<span class="dis_f jus_ct pointer" >Logoff</span>
+							</a>
+						</if>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+	</div>
+</div>
+
+
+
+

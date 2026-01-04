@@ -1,0 +1,31 @@
+<?php
+
+namespace PayPal\Core;
+
+/**
+ * Class PayPalConstants
+ * Placeholder for Paypal Constants
+ *
+ * @package PayPal\Core
+ */
+class PayPalConstants
+{
+
+    const SDK_NAME = 'PayPal-PHP-SDK';
+    const SDK_VERSION = '1.5.1';
+
+    /**
+     * Approval URL for Payment
+     */
+    const APPROVAL_URL = 'approval_url';
+    //测试
+    // const REST_SANDBOX_ENDPOINT = "https://api.sandbox.paypal.com/";
+    // const OPENID_REDIRECT_SANDBOX_URL = "https://www.sandbox.paypal.com/webapps/auth/protocol/openidconnect";
+
+    //正式上线换成下面地址
+    const REST_SANDBOX_ENDPOINT = "https://api.paypal.com/";
+    const OPENID_REDIRECT_SANDBOX_URL = "https://www.paypal.com/webapps/auth/protocol/openidconnect";
+
+    const REST_LIVE_ENDPOINT = "https://api.paypal.com/";
+    const OPENID_REDIRECT_LIVE_URL = "https://www.paypal.com/webapps/auth/protocol/openidconnect";
+}

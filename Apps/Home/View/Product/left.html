@@ -1,0 +1,43 @@
+<div style="width: 320px;border:2px solid #093ea6;" class="bg_f mt_40">
+	<div class="f_18 clr_f pad_10 bg_b">Categories</div>
+	<ul>
+		<foreach name="cates" item="v">
+			<li style="border-bottom: 1px solid #e2e2e2;" class="cat1 li_box_{$v.id}">
+				<div  class="pad_10 dis_f ali_ct jus_bt  " >
+					<a id="shu_{$v['id']}"  href="{:U('Product/index',['cid'=>$v['id']])}">{$v.name}</a>   <img src="__PUBLIC__/images/arr.png"  class="trans cat1_arr" />
+				</div>
+				<div class="lh_30 padl_10 cat1_sub dis_n">
+					<foreach name="v.child" item="v2">
+						<div class="">● <a  id="shu_{$v2['id']}" href="{:U('Product/index',['cid'=>$v2['pid'], 'fenlei'=>$v2['id']])}">{$v2.name}</a>
+							<foreach name="v2.child" item="v3">
+								<div style="margin:0 0 0 20px;"><a id="shu_{$v3['id']}" href="{:U('Product/index',['cid'=>$v2['pid'],'fenlei'=>$v2['id'], 'fenlei2'=>$v3['id']])}">
+									{$v3.name}</a></div>
+							</foreach>
+						</div>
+					</foreach>
+				</div>
+			</li>
+		</foreach>
+	</ul>
+
+</div>
+
+<script type="text/javascript">
+var cat1 = '{$_GET["cid"]}';
+
+var fenlei = '{$_GET["fenlei"]}';
+var fenlei2 = '{$_GET["fenlei2"]}';
+
+
+	$('.cat1').click(function(){
+		$(this).find('.cat1_arr').toggleClass('rote90 ');
+		$(this).find('.cat1_sub').toggle();
+	});
+
+	$(function(){
+		$('.li_box_'+cat1).click();
+		$('#shu_'+fenlei).css('color','#e70012')
+		$('#shu_'+fenlei2).css('color','#e70012')
+		$('#shu_'+cat1).css('color','#e70012')
+	});
+</script>

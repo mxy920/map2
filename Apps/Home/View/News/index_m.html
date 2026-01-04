@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- saved from url=(0024)http://m.hbsinostar.com/ -->
+<html lang="en" data-dpr="1" style="font-size: 37.5px;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>E-VIRATRUE</title>
+<meta name="description" content="E-VIRATRUE">
+<meta name="keywords" content="E-VIRATRUE">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+<link href="__PUBLIC__/images_m/font-awesome.min.css" rel="stylesheet" type="text/css">
+<link href="__PUBLIC__/images_m/swiper.min.css" rel="stylesheet" type="text/css">
+<link href="__PUBLIC__/images_m/style.css" rel="stylesheet" type="text/css">
+<link href="__PUBLIC__/css/css_m.css" rel="stylesheet" type="text/css">
+<script async="" src="__PUBLIC__/images_m/gtm.js"></script><script src="__PUBLIC__/images_m/jquery.js"></script>
+<script src="__PUBLIC__/images_m/flexble.js" defer=""></script>
+<style>#thumbs .my-slide-thumb-active i,.sjfy-l a,.sjfy-r a{border-color:#093ea6}.news-con-date,.pro-details h1{color:#093ea6}#gallery-main .swiper-pagination-bullet-active,.about-btn a,.about-con .tit_h2:before,.button2,.idx-about-con h3:after,.idx-news-con .line,.idx-news-con:after,.news-date .day,.news-date .month,.news-page>div:hover .news-a i,.pro-details .pro-name h3,.pro-inquiry .pro-name:after,.recommended-btn .btn,.recommended-btn span,.recommended-con h3:after,.recommended-products .tit-h2:before,.search #btnSearch,.sjfy-l a,.tit-h3:after{background-color:#093ea6}#top i,.about-btn a,.contact-us i,.module-tel a,.news-date .day,.news-date .month{color:#fff}.nav-btn span,.sjfy-r a,.top-btn{background-color:#fff}.recommended-products{background:url(__PUBLIC__/images_m/20200601151715c133d11a22b94f708dae5775729b4a87.jpg)}.tit-h2 span{color:#b81d25}.recommended-btn span{color:#fff}.module-tel,.news-date p,.recommended-btn .btn,.search,#nav{background-color:#b81d25}.idx-news-con h3 a,.tit-h2{color:#093ea6}.search #btnSearch{background-image:url(__PUBLIC__/images_m/search.png)}.ca-btn>div{background-image:url(__PUBLIC__/images_m/ca-right.png)}.ca-btn>.swiper-button-prev{background-image:url(__PUBLIC__/images_m/ca-left.png)}.idx-news-con:after{width:calc(100% - .6rem);background-color:#b81d25}.news-list li>a img{object-fit:cover}.qr{color:#fff;text-align:center;display:flex}.qr img{width:90%}.pro-btn a{background:#cc141c;padding:7px 34px;border:0}#top,.copy,.foot-con{background:#0f337d}</style>
+<style>
+
+.mySwiper {
+
+	box-sizing: border-box;
+	padding: 10px 0;
+}
+
+.mySwiper .swiper-slide {
+	opacity: 0.4;
+}
+
+.mySwiper .swiper-slide-thumb-active {
+	opacity: 1;
+}
+
+.swiper-slide img {
+	display: block;
+
+	object-fit: cover;
+}
+.gallery-thumbs .swiper-slide-active {
+opacity: 1;
+}
+</style>
+<link href="__PUBLIC__/css/swiper-bundle.min.css" rel="stylesheet" type="text/css">
+
+<script src="__PUBLIC__/js/swiper-bundle.min.js"></script>
+<body>
+<include file="Public:top_m" />
+<div class="body" style="margin-top: 0px;">
+	
+	<div style="padding:0 10px;">
+
+<div class="mt_10">
+	<foreach name="lists" item="v">
+		<a href="{:U('view',['id'=>$v['id']])}" class="dis_f border1 news_item trans mt_30" >
+			<div class="bg_b clr_f f_20 dis_f ali_ct jus_ct flex_col padl_20" >
+				<div>{$v.add_time|date="d",###}/{$v.add_time|date="m",###}</div>
+				<div>{$v.add_time|date="Y",###}</div>
+			</div>
+			<div class="pad_20 ">
+				<div class="f_20 clr_b f_wei">{$v.title}</div>
+				<div class="f_16 clr_9 mt_10" style="word-break: break-all;">{$v.summary|str_replace=PHP_EOL,'<br />',###}</div>
+			</div>
+		</a>
+	</foreach>
+
+
+	<div class="pad_20"></div>
+	<div class="pager">{$page}</div>
+	<div class="pad_20"></div>
+</div>
+		
+
+
+
+
+
+
+
+	</div>
+
+
+</div>
+<include file="Public:footer_m" />
+<script src="__PUBLIC__/images_m/swiper.min.js" defer=""></script>
+<script src="__PUBLIC__/images_m/index.js" page="home" id="js" defer=""></script>
+<script src="__PUBLIC__/images_m/common.js" defer=""></script>
+
+
+
+</body></html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<include file="Public:header" />
+	<script charset="utf-8" src="__PUBLIC__/js/jquery.form.js"></script>
+	<link rel="stylesheet" href="__PUBLIC__/kinder/themes/default/default.css" />
+	<link rel="stylesheet" href="__PUBLIC__/kinder/plugins/code/prettify.css" />
+	<script charset="utf-8" src="__PUBLIC__/kinder/kindeditor-min.js"></script>
+	<script charset="utf-8" src="__PUBLIC__/kinder/lang/zh_CN.js"></script>
+	<script charset="utf-8" src="__PUBLIC__/kinder/plugins/code/prettify.js"></script>
+	<script type="text/javascript" src="__PUBLIC__/js/My97DatePicker/WdatePicker.js"></script>
+	<script>
+		KindEditor.ready(function(K) {
+			var editor1 = K.create('textarea[class="htmltext"]', {
+				cssPath : '__PUBLIC__/kinder/plugins/code/prettify.css',
+				uploadJson : '__PUBLIC__/kinder/upload_json.php',
+				fileManagerJson : '__PUBLIC__/kinder/file_manager_json.php',
+				allowFileManager : true,
+				urlType:'domain',
+			afterBlur: function () { this.sync(); },//注意这里（异步提交时需要同步）
+			afterCreate: function () {
+				var self = this;
+				self.sync();//把富文本编辑器的内容放到 文本域里面去。
+			}
+		});
+			prettyPrint();
+		});
+	</script>
+</head>
+<div class="x-body">
+<table class="tbl2 bg_f w_100 rad_10 mt_10 clr_79">
+	<foreach name="lists" item="v">
+		<tr>
+			<td style="width:100px;">
+				<if condition="$v.thumbs neq ''">
+					<img src="__ROOT__/Attached/{$v.thumbs}" style="width:100px;height: 100px;" class="ml_20 rad_15" />
+				<else />
+					<img src="__PUBLIC__/images/back/no_pic.gif" style="width:100px;height: 100px;" class="ml_20 rad_15" />
+				</if>
+			</td>
+			<td>
+		
+				<div class="f_14 f_wei">{$v.title}</div>
+				<div class=" mt_10 f_14">
+					<div class=" clr_9  f_norm f_14">¥{$v.price}，数量：{$v.count}</div>
+				</div>
+			</td>
+		</tr>
+		</foreach>
+
+</table>
+<div class="mt_20  clr_6 bg_f pad_20 rad_10">
+	<div class="f_14">总金额：{$total}</div>
+	<div class="f_14 mt_10">代理区域：{$daili_text}</div>
+	<div class="f_14 mt_10">发货地：{$address_text}</div>
+	<div class="f_14 mt_10">自提点：{$ziti_text}</div>
+	<div class="f_14 mt_10">会员类型：{$vip_type_text}</div>
+	<div class="f_14 mt_10">加入时间：{$order['add_time']|date="Y-m-d H:i:s",###}</div>
+	<div class="f_14 mt_10">用户名：{$user.username}</div>
+
+
+</div>
+</body>
+</html>

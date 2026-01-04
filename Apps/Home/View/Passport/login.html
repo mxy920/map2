@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>{$res.title}</title>
+<meta name="keywords" content="" />
+<meta name="description" content="" />
+<script type="text/javascript" src="__PUBLIC__/js/jquery-1.11.1.min.js"></script>
+<script type="text/javascript" src="__PUBLIC__/js/swiper.min.js"></script>
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/swiper.min.css">
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/css.css" />
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/bootstrap.min.css" />
+
+<link href="__PUBLIC__/css/swiper-bundle.min.css" rel="stylesheet" type="text/css">
+
+<script src="__PUBLIC__/js/swiper-bundle.min.js"></script>
+<style>
+@media screen {
+  /* 屏幕样式规则 */
+
+  @media (min-width: 992px) {
+   	.da_sub_nav{position: absolute;top:30px;left:50px;z-index: 99;background: #f6e3d5;}
+  }
+
+  @media (max-width: 992px) {
+  	.xiao_100{width:100%;}
+
+  }
+}
+</style>
+</head>
+<body>
+
+<include file="Public:top2" />
+
+
+<div class="body" >
+	<div class="bg_f2"><div class="f_14 padt_10 container">Home > Login ></div></div>
+		<div class="container ">
+			<form id="fm1">
+				<div class="dis_f ali_ct flex_col">
+					<div class="pad_30 f_40">Login</div>
+					<div>
+						<input name="username" id="username" 
+							autocomplete="off" class="border1 pad_10 rad5" placeholder="Username" style="width:400px;" />
+					</div>
+					<div class="mt_20">
+						<input name="password" id="password" type="password" 
+							autocomplete="off" class="border1 pad_10 rad5" placeholder="Password" style="width:400px;" />
+					</div>
+					<div class="mt_30">
+						<input value="Log in"  type="submit" class="bg_b clr_f border0 pad_1020 rad5" />
+						<a href="{:U('Passport/register')}" class="clr_9">Register</a> 
+					</div>
+				</div>
+			</form>
+
+			<script type="text/javascript">
+				$('#fm1').submit(function(e){
+					e.preventDefault();
+					if($('#username').val() == '' || $('#password').val() == ''){
+						alert('Username or Password is not null ');
+						return false;
+					}
+
+					$.post('{:U("runLogin")}', $('#fm1').serialize(), function(d){
+						
+						if(d.code==1){
+							location.href='{:U("Index/index")}';
+						}else{
+							alert(d.msg)
+						}
+					},'json');
+				});
+			</script>
+
+		</div>
+
+		<div class="pad_30"></div>
+	</div>
+
+	
+	
+	
+</div>
+
+<include file="Public:footer" />
+
+<script src="__PUBLIC__/images/swiper.min.js"></script>
+<script src="__PUBLIC__/images/wow.min.js"></script>
+<script src="__PUBLIC__/images/index.js" id="js" page="home"></script>
+<script src="__PUBLIC__/images/Site_Common.js"  page="home"></script>
+
+
+
+
+
+
+
+</body></html>

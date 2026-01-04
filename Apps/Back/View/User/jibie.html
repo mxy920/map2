@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<include file="Public:header" />
+	<script charset="utf-8" src="__PUBLIC__/js/jquery.form.js"></script>
+	<link rel="stylesheet" href="__PUBLIC__/kinder/themes/default/default.css" />
+	<link rel="stylesheet" href="__PUBLIC__/kinder/plugins/code/prettify.css" />
+	<script charset="utf-8" src="__PUBLIC__/kinder/kindeditor-min.js"></script>
+	<script charset="utf-8" src="__PUBLIC__/kinder/lang/zh_CN.js"></script>
+	<script charset="utf-8" src="__PUBLIC__/kinder/plugins/code/prettify.js"></script>
+	<script type="text/javascript" src="__PUBLIC__/js/My97DatePicker/WdatePicker.js"></script>
+	<script>
+		KindEditor.ready(function(K) {
+			var editor1 = K.create('textarea[class="htmltext"]', {
+				cssPath : '__PUBLIC__/kinder/plugins/code/prettify.css',
+				uploadJson : '__PUBLIC__/kinder/upload_json.php',
+				fileManagerJson : '__PUBLIC__/kinder/file_manager_json.php',
+				allowFileManager : true,
+			afterBlur: function () { this.sync(); },//注意这里（异步提交时需要同步）
+			afterCreate: function () {
+				var self = this;
+				self.sync();//把富文本编辑器的内容放到 文本域里面去。
+			}
+		});
+			prettyPrint();
+		});
+		$(function(){
+	//上传
+	$('#uploadForm').ajaxForm({
+		dataType: 'json',
+		success: function(data){
+			if(data.up_msg=='OK'){
+				data.up_msg = '上传成功！';
+				$('#img_wrap').html('<img src="__ROOT__/Attached/'+data.img_url+'" style="width:80px;height:80px;" />');
+				$('#thumbs').val(data.img_url);
+			}
+			$('.tips').text(data.up_msg);
+		},
+		beforeSubmit:function(){
+		}
+	});
+	$('.go_up').click(function(){
+		$('#thumbs_hide').click();
+	});
+	$('#thumbs_hide').change(function(){
+		$('#uploadForm').submit();
+	});
+			//上传2
+			$('#uploadForm2').ajaxForm({
+				dataType: 'json',
+				success: function(data){
+					if(data.up_msg=='OK'){
+						data.up_msg = '上传成功！';
+						$('#img_wrap2').html('<img src="__ROOT__/Attached/'+data.img_url+'" style="width:80px;height:80px;" />');
+						$('#thumbs2').val(data.img_url);
+					}
+					$('.tips2').text(data.up_msg);
+				},
+				beforeSubmit:function(){
+				}
+			});
+			$('.go_up2').click(function(){
+				$('#thumbs_hide2').click();
+			});
+			$('#thumbs_hide2').change(function(){
+				$('#uploadForm2').submit();
+			});
+		//   //验证
+		// $("#fm1").validate({
+		// 	rules: {
+		// 		title: "required"
+		// 	  },
+		// 	   errorPlacement: function(error, element) {
+		// 	 		error.addClass('alert_tips');
+		// 			element.after('<span class="pos_rela alert_rela ver_mid"></span>');
+		// 			element.siblings('.alert_rela').append(error);
+		// 			error.width(error.html().length*12);
+		// 	}
+		//   });
+	});
+</script>
+</head>
+<div class="x-body">
+	<form  class="layui-form" method="post" id="fm1">
+		<input type="hidden" name="id" value="{$res['id']}" />
+		<table class="tbl3 bg_f w_100 rad_10 mt_10 clr_79">
+			
+			<tr><td style="width:100px;">会员级别</td><td>
+				<select name="vip_type"  lay-ignore id="vip_sele"  style="width:150px;height: 35px;">
+					<option value="">请选择</option>
+					<foreach name="member_type" item="v" key="k">
+						<option value="{$k}" <if condition="$res['vip_type'] eq $k">selected</if> >{$v}</option>
+					</foreach>
+				</select>
+				<script type="text/javascript">
+				$(function(){
+					$('#vip_sele').change(function(){
+						var that = $(this);
+						if(that.val()!=''){
+							$.getJSON('{:U("getVipPrice")}', {vip_type:that.val()}, function(res){
+								$('#feiyong').val(res);
+								if(that.val()==5){
+									//设置区县
+									$("#province_span").show();
+									$("#city_span").show();
+									$("#area_span").show();
+									$("#sqfwzx_name").hide();
+								}else if(that.val()==4){
+									//市区服务中心，当设置为市区服务中心时，此时省市区仅用于标识，不参与分成
+									$("#province_span").show();
+									$("#city_span").show();
+									$("#area_span").show();
+									$("#sqfwzx_name").show();
+								}else if(that.val()==6){
+									//设置市
+									$("#province_span").show();
+									$("#city_span").show();
+									$("#area_span").hide();
+									$("#sqfwzx_name").hide();
+								}else if(that.val()==7){
+									//设置省
+									$("#province_span").show();
+									$("#city_span").hide();
+									$("#area_span").hide();
+									$("#sqfwzx_name").hide();
+								}else{
+									$("#province_span").hide();
+									$("#city_span").hide();
+									$("#area_span").hide();
+									$("#sqfwzx_name").hide();
+								}
+							});
+						}
+						
+					});
+				});
+					
+				</script>
+
+			</td></tr>
+			<tr><td style="width:100px;">代理区域</td><td>
+				<span class="dis_n" id="province_span" 
+					<if condition="$res['vip_type']  eq 4 or $res['vip_type']  eq 5 or $res['vip_type']  eq 6 or $res['vip_type']  eq 7">style="display:inline-block;"</if> >
+					<select name="province" id="province" class="f_28 clr_3 border1 borderbox " lay-ignore style="width:150px;height: 35px;">
+						<option value="">选择省</option>
+						<foreach name="provinces" item="v">
+							<option value="{$v.province_code}" <if condition="$res['province'] eq $v['province_code']">selected</if> >{$v.short_name}</option>
+						</foreach>
+					</select>
+				</span>
+
+				<span class="dis_n" id="city_span" 
+					<if condition="$res['vip_type']  eq 4 or $res['vip_type']  eq 5 or $res['vip_type']  eq 6">style="display:inline-block;"</if>>
+					<select name="city" id="city" class="f_28 clr_3 border1 borderbox " lay-ignore style="width:150px;height: 35px;">
+						<option value="">选择城市</option>
+						<foreach name="citys" item="v">
+							<option value="{$v.city_code}" <if condition="$res['city'] eq $v['city_code']">selected</if> >{$v.short_name}</option>
+						</foreach>
+					</select>
+				</span>
+
+				<span class="dis_n" id="area_span" 
+					<if condition="$res['vip_type']  eq 4 or $res['vip_type']  eq 5">style="display:inline-block;"</if>>
+					<select name="area" id="area" class="f_28 clr_3 border1 borderbox " lay-ignore style="width:150px;height: 35px;">
+						<option value="">选择区县</option>
+						<foreach name="areas" item="v">
+							<option value="{$v.area_code}" <if condition="$res['area'] eq $v['area_code']">selected</if> >{$v.short_name}</option>
+						</foreach>
+					</select>
+				</span>
+				<!-- 用于人为标识市区服务中心 -->
+				<select name="sqfwzx_name" id="sqfwzx_name" class="f_28 clr_3 border1 borderbox " lay-ignore 
+					<if condition="$res['vip_type']  eq 4">
+						 style="display:block;width:250px;height: 35px;"
+					<else />
+						 style="display:none;width:250px;height: 35px;"
+					</if> >
+					<option value="">请选择</option>
+					<foreach name="sqfwzxs" item="v">
+						<option value="{$v.id}" <if condition="$res['sqfwzx_name']  eq $v['id']">selected</if>  >{$v.title}</option>
+					</foreach>
+				</select>
+			</td></tr>
+			<tr><td  style="width:100px;">费用</td><td>
+				<input name="feiyong" id="feiyong" autocomplete="off" value="" class="layui-input" style="width:100px;"  />
+			</td></tr>
+			<tr><td style="width:100px;">发货地</td><td>
+				<select name="province2" id="province2" class="f_28 clr_3 border1 borderbox" lay-ignore style="width:150px;height: 35px;">
+					<option value="">选择省</option>
+					<foreach name="provinces" item="v">
+						<option value="{$v.province_code}" >{$v.short_name}</option>
+					</foreach>
+				</select>
+				<select name="city2" id="city2" class="f_28 clr_3 border1 borderbox" lay-ignore style="width:150px;height: 35px;">
+					<option value="">选择城市</option>
+				</select>
+				<select name="area2" id="area2" class="f_28 clr_3 border1 borderbox" lay-ignore style="width:150px;height: 35px;">
+					<option value="">选择区县</option>
+				</select>
+			</td></tr>
+			<tr><td></td><td><input type="submit" value="保存" lay-submit lay-filter="formDemo" class="layui-btn" /></td></tr>
+		</table>
+	</form>
+	<form style="display: none;"  id="uploadForm" enctype="multipart/form-data"  method="post" action="{:U('Tools/runUpload')}">
+		<input type="file" name="thumbs_hide" id="thumbs_hide" />
+	</form>
+	<form style="display: none;"  id="uploadForm2" enctype="multipart/form-data"  method="post" action="{:U('Tools/runUpload')}">
+		<input type="file" name="thumbs_hide" id="thumbs_hide2" />
+	</form>
+</div>
+<script>
+$('#province').change(function(){
+	if($(this).val()!=''){
+		$.getJSON('{:U("Tools/getCitys")}', {province:$(this).val()}, function(d){
+			// console.log(d);
+			$('#city option:gt(0)').remove();
+			$('#area option:gt(0)').remove();
+			$.each(d, function(k,v){
+				$('#city').append('<option value="'+v.city_code+'">'+v.short_name+'</option>')
+			});
+		});
+	}
+});
+
+$('#city').change(function(){
+	if($(this).val()!=''){
+		$.getJSON('{:U("Tools/getAreas")}', {city:$(this).val()}, function(d){
+			// console.log(d);
+			$('#area option:gt(0)').remove();
+			$.each(d, function(k,v){
+				$('#area').append('<option value="'+v.area_code+'">'+v.short_name+'</option>')
+			});
+		});
+	}
+});
+
+$('#area').change(function(){
+	if($(this).val()!=''){
+		$.getJSON('{:U("Tools/getSqfwzxs")}', {province:$('#province').val(), city:$('#city').val(), area:$(this).val()}, function(d){
+			// console.log(d);
+			$('#sqfwzx_name option:gt(0)').remove();
+			$.each(d, function(k,v){
+				$('#sqfwzx_name').append('<option value="'+v.id+'">'+v.title+'</option>')
+			});
+		});
+	}
+});
+
+
+$('#province2').change(function(){
+	if($(this).val()!=''){
+		$.getJSON('{:U("Tools/getCitys")}', {province:$(this).val()}, function(d){
+			// console.log(d);
+			$('#city2 option:gt(0)').remove();
+			$('#area2 option:gt(0)').remove();
+			$.each(d, function(k,v){
+				$('#city2').append('<option value="'+v.city_code+'">'+v.short_name+'</option>')
+			});
+		});
+	}
+});
+
+$('#city2').change(function(){
+	if($(this).val()!=''){
+		$.getJSON('{:U("Tools/getAreas")}', {city:$(this).val()}, function(d){
+			// console.log(d);
+			$('#area2 option:gt(0)').remove();
+			$.each(d, function(k,v){
+				$('#area2').append('<option value="'+v.area_code+'">'+v.short_name+'</option>')
+			});
+		});
+	}
+});
+
+
+
+
+	layui.use('laydate', function(){
+		var laydate = layui.laydate;
+	//执行一个laydate实例
+	laydate.render({
+		elem: '#summary' //指定元素
+	});
+});
+	layui.use('form', function(){
+		var form = layui.form;
+	//监听提交
+	form.on('submit(formDemo)', function(data){
+		if($('#vip_sele').val() == ''){
+			alert('请设置会员级别');
+				return false;
+		}
+
+		if($('#vip_sele').val() == 4){
+			if($('#province').val() == '' || $('#city').val() == '' || $('#area').val() == '' || $('#sqfwzx_name').val() == ''){
+				alert('请设置代理区域省市区及服务中心名称');
+				return false;
+			}
+		}else if($('#vip_sele').val() == 5){
+			if($('#province').val() == '' || $('#city').val() == '' || $('#area').val() == ''){
+				alert('请设置代理区域省市区');
+				return false;
+			}
+		}else if($('#vip_sele').val() == 6){
+			if($('#province').val() == '' || $('#city').val() == ''){
+				alert('请设置代理区域省市');
+				return false;
+			}
+		}else if($('#vip_sele').val() == 7){
+			if($('#province').val() == ''){
+				alert('请设置代理区域省');
+				return false;
+			}
+		}
+
+		// $.post("{:U('runEdit')}",data.field, function(d){
+			$.post("{:U('runJibie')}",$('#fm1').serialize(), function(d){
+				if(d.code == 1){
+					layer.alert("保存成功", {icon: 6},function () {
+						window.parent.location.reload();
+						var index = parent.layer.getFrameIndex(window.name);
+							//关闭当前frame
+							parent.layer.close(index);
+						});
+				}else{
+					alert(d.msg);
+				}
+			},'json');
+			return false;
+		});
+});
+</script>
+</body>
+</html>

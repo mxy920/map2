@@ -1,0 +1,17 @@
+<div class="tops" id="tops">
+	<h2 class="f_24 clr_f f_norm fl">后台管理系统</h2>	
+	<div class="fr">
+		<a href="{:U('Home/Index/index')}" class="f_14 clr_f" target="_blank">浏览网站</a> 
+		&nbsp;
+		<a href="{:U('Setting/password')}" class="f_14 clr_f">修改密码</a> 
+		&nbsp;
+		
+			<if condition="$_SESSION['login_type'] eq 'site'">
+				<a href="{:U('Manage/exits')}" class="f_14 clr_f">退出登录</a>
+			<else />
+				<a href="{:U('Index/exits')}" class="f_14 clr_f">退出登录</a>
+			</if>
+		
+	</div>
+	<div class="cls"></div>
+</div>

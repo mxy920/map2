@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<include file="Public:header" />
+</head>
+<body>
+	<div class="x-body">
+		<div class="bg_f pad_20 rad_10">
+			<i class="fa fa-user-circle" style="font-size: 18px;" aria-hidden="true" ></i>
+			<span class="f_16 clr_ora" > &nbsp; 当前登录： {$session_admin.name}</span>
+		</div>
+		<div class="">
+			<table class="tbl1 bg_f rad_10 w_100  clr_79 mt_20">
+				<thead>
+					<tr>
+						<th colspan="2" scope="col" class="f_16 clr_g f_norm"><i class="fa fa-info-circle" aria-hidden="true"></i> 服务器信息</th>
+					</tr>
+				</thead>
+				<tbody >
+					<tr>
+						<td style="width:200px;"  class="f_14"><i class="fa fa-windows" aria-hidden="true"></i> &nbsp; 操作系统</td>
+						<td   class="f_14"><span id="lbServerName">{$info['操作系统']}</span></td>
+					</tr>
+					<tr>
+						<td  class="f_14"><i class="fa fa-play-circle" aria-hidden="true"></i>  &nbsp; 运行环境</td>
+						<td  class="f_14">{$info['运行环境']}</td>
+					</tr>
+					<tr>
+						<td  class="f_14"><i class="fa fa-play-circle-o" aria-hidden="true"></i>  &nbsp; 运行方式</td>
+						<td  class="f_14">{$info['运行方式']}</td>
+					</tr>
+					<tr>
+						<td  class="f_14"><i class="fa fa-upload" aria-hidden="true"></i> &nbsp; 上传附件限制 </td>
+						<td  class="f_14">{$info['上传附件限制']}</td>
+					</tr>
+					<tr>
+						<td  class="f_14"><i class="fa fa-play" aria-hidden="true"></i> &nbsp; 执行时间限制 </td>
+						<td  class="f_14">{$info['执行时间限制']}</td>
+					</tr>
+					<tr>
+						<td  class="f_14"><i class="fa fa-clock-o" aria-hidden="true"></i>  &nbsp; 服务器时间 </td>
+						<td  class="f_14">{$info['服务器时间']}</td>
+					</tr>
+					<tr>
+						<td  class="f_14"><i class="fa fa-compass" aria-hidden="true"></i> &nbsp; 北京时间 </td>
+						<td  class="f_14">{$info['北京时间']}</td>
+					</tr>
+					<tr>
+						<td  class="f_14"><i class="fa fa-microchip" aria-hidden="true"></i> &nbsp; 服务器域名/IP </td>
+						<td  class="f_14">{$info['服务器域名/IP']}</td>
+					</tr>
+					<tr>
+						<td  class="f_14"><i class="fa fa-area-chart" aria-hidden="true"></i> &nbsp; 剩余空间 </td>
+						<td  class="f_14">{$info['剩余空间']}</td>
+					</tr>
+					<tr>
+						<td  class="f_14"><i class="fa fa-bookmark-o" aria-hidden="true"></i> &nbsp; register_globals</td>
+						<td  class="f_14">{$info['register_globals']}</td>
+					</tr>
+					<tr>
+						<td  class="f_14"><i class="fa fa-bookmark-o" aria-hidden="true"></i> &nbsp; magic_quotes_gpc </td>
+						<td  class="f_14">{$info['magic_quotes_gpc']}</td>
+					</tr>
+					<tr>
+						<td  class="f_14"><i class="fa fa-bookmark-o" aria-hidden="true"></i> &nbsp; magic_quotes_runtime </td>
+						<td  class="f_14">{$info['magic_quotes_runtime']}</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</body>
+</html>

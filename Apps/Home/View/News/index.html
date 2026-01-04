@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>E-VIRATRUE</title>
+<meta name="description" content="E-VIRATRUE">
+<meta name="keywords" content="E-VIRATRUE">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="__PUBLIC__/images/font-awesome.min.css" rel="stylesheet">
+<link href="__PUBLIC__/images/swiper.min.css" rel="stylesheet" type="text/css">
+<link href="__PUBLIC__/images/animate.min.css" rel="stylesheet" type="text/css">
+<link href="__PUBLIC__/images/style.css" rel="stylesheet" type="text/css">
+<script type="text/javascript" async="" src="__PUBLIC__/images/analytics.js"></script>
+
+<script src="__PUBLIC__/images/jquery.js"></script>
+<link href="__PUBLIC__/images/other.css" rel="stylesheet" type="text/css">
+<link href="__PUBLIC__/css/css.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+
+<include file="Public:top" />
+
+
+<div class="body" style="margin-top: 110px;">
+	<div class="bg_f2"><div class="f_14 padt_10 container">
+		<a href="{:U('Index/index')}">Home</a> > <a href="{:U('News/index')}">News</a> >
+	</div></div>
+		<div class="container ">
+			
+			
+			<div class="dis_f jus_bt ali_start">
+				<include file="Product:left" />
+				
+				<div style="width: 1000px;" class="mt_10">
+					<foreach name="lists" item="v">
+						<a href="{:U('view',['id'=>$v['id']])}" target="_blank" class="dis_f border1 news_item trans mt_30" >
+							<div class="bg_b clr_f f_20 dis_f ali_ct jus_ct flex_col" style="width: 200px;">
+								<div>{$v.add_time|date="d",###}/{$v.add_time|date="m",###}</div>
+								<div>{$v.add_time|date="Y",###}</div>
+							</div>
+							<div class="pad_20 ">
+								<div class="f_20 clr_b f_wei">{$v.title}</div>
+								<div class="f_16 clr_9 mt_10">{$v.summary|str_replace=PHP_EOL,'<br />',###}</div>
+							</div>
+						</a>
+					</foreach>
+
+
+					<div class="pad_20"></div>
+					<div class="pager">{$page}</div>
+						
+				</div>
+			</div>
+
+		</div>
+
+		<div class="pad_30"></div>
+	</div>
+
+	<script type="text/javascript">
+		$('.news_item').hover(function(){
+			$(this).toggleClass('shadow');
+		});
+	</script>
+	
+	
+</div>
+
+<include file="Public:footer" />
+
+<script src="__PUBLIC__/images/swiper.min.js"></script>
+<script src="__PUBLIC__/images/wow.min.js"></script>
+<script src="__PUBLIC__/images/index.js" id="js" page="home"></script>
+<script src="__PUBLIC__/images/Site_Common.js"  page="home"></script>
+
+
+
+
+
+
+
+</body></html>

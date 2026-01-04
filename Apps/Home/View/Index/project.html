@@ -1,0 +1,165 @@
+<?php
+$baseUrl = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
+?>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My 50 States Photo Map / Projects</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei"; background:#f2f2f2;}
+  .site-header{background:#fff;border-bottom:1px solid #ddd;}
+  .site-nav{height:56px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 24px;font-size:13px;color:#777;}
+  .site-nav a{color:#777;text-decoration:none;font-weight:500}
+  .dot{margin:0 8px;color:#bbb}
+  .active{color:#333}
+  .badge{display:inline-block;margin-left:4px;padding:0 6px;height:18px;line-height:18px;font-size:11px;border-radius:9px;background:#7ac143;color:#fff;font-weight:700}
+  .nav-left,.nav-right{display:flex;align-items:center;gap:6px;justify-content:center}
+  .nav-center{text-align:center}
+  .logo{font-size:24px;line-height:1}
+  .project-bar{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-top:1px solid #eee}
+  .project-title{font-size:14px;color:#4b77b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .btn-download{background:#7ac143;border:none;color:#fff;padding:8px 16px;font-size:13px;font-weight:700;border-radius:3px;cursor:pointer}
+  .btn-download:hover{background:#6ab335}
+
+  .wrap{display:flex;height:calc(100vh - 104px);}
+  .leftbar{width:74px;background:#3b3b3b;color:#fff;display:flex;flex-direction:column;align-items:stretch;padding-top:10px}
+  .leftbar .item{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:11px;color:#ddd;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.08)}
+  .leftbar .item.active{background:#2f2f2f;color:#fff}
+  .stage{flex:1;background:#fff;position:relative;overflow:hidden}
+  .mapbox{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px}
+  .mapbox svg{max-width:1200px;width:100%;height:auto}
+
+  /* hover/可点击效果 */
+  .clickable{cursor:pointer;transition:filter .12s ease}
+  .clickable:hover{filter:brightness(.92)}
+  .saved-mark{stroke:#2f8f2f;stroke-width:2.5;paint-order:stroke;stroke-linejoin:round}
+  /* 子区域状态 */
+.state-done {
+  stroke:#2f8f2f;
+  stroke-width:2.5;
+  paint-order:stroke;
+  stroke-linejoin:round;
+}
+
+.state-empty {
+  stroke:#bbb;
+  stroke-width:1.5;
+  paint-order:stroke;
+  stroke-linejoin:round;
+  opacity:.9;
+}
+
+.state-empty:hover {
+  stroke:#888;
+  opacity:1;
+}
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <div class="site-nav">
+    <div class="nav-left">
+      <a href="#">HOME</a><span class="dot">·</span>
+      <a href="#">PRODUCTS</a><span class="dot">·</span>
+      <a class="active" href="#">YOUR PROJECTS <span class="badge">2</span></a>
+    </div>
+    <div class="nav-center"><span class="logo">LOGO</span></div>
+    <div class="nav-right">
+      <a href="#">GIFT GUIDE</a><span class="dot">·</span>
+      <a href="#">HELP</a>
+      <span style="margin-left:10px">👤</span>
+      <span style="margin-left:10px;position:relative">🛒<span class="badge" style="position:absolute;top:-10px;right:-14px">1</span></span>
+    </div>
+  </div>
+
+  <div class="project-bar">
+    <div class="project-title">My 50 States Photo Map / <strong>Projects</strong></div>
+    <button class="btn-download" id="btnDownloadAll" type="button">Download Files ▾</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="leftbar">
+    <div class="item active">🌐<div>Edit</div></div>
+    <div class="item">👥<div>Collaborate</div></div>
+    <div class="item">🗓️<div>Timeline</div></div>
+    <div class="item">🖨️<div>Print</div></div>
+  </div>
+
+  <div class="stage">
+    <div class="mapbox" id="mapbox">Loading SVG...</div>
+  </div>
+</div>
+
+<script>
+const baseUrl = <?= json_encode($baseUrl) ?>;
+const parentId = <?= intval($project['id']) ?>;
+
+async function loadMaster(){
+  const r = await fetch("<?= $project['pic'] ?>?t="+Date.now(), {cache:'no-store'});
+  const txt = await r.text();
+  if(!txt.includes('<svg')) throw new Error('SVG load failed');
+  return txt;
+}
+
+async function loadChildren(){
+  const r = await fetch(
+    `${baseUrl}/index/getChildren?parentid=${parentId}&t=`+Date.now(),
+    {cache:'no-store'}
+  );
+  const j = await r.json();
+  if(!j.code) return {};
+  return j.data || {};
+}
+
+async function render(){
+  const box = document.getElementById('mapbox');
+  box.innerHTML = 'Loading SVG...';
+
+  const [svgText, children] = await Promise.all([
+    loadMaster(),
+    loadChildren()
+  ]);
+
+  box.innerHTML = svgText;
+  const svg = box.querySelector('svg');
+  if(!svg) throw new Error('SVG root missing');
+
+  // 遍历 SVG 内所有带 id 的区域（主 SVG 中的子块）
+  svg.querySelectorAll('[id]').forEach(el=>{
+    const sid = el.id;
+    if(!sid) return;
+
+    el.classList.add('clickable');
+
+    if(children[sid]){
+      // ✅ 已有子 SVG（已编辑）
+      el.classList.add('state-done');
+      el.setAttribute('title', '✔ Edited');
+      el.addEventListener('click', ()=>{
+        location.href = `${baseUrl}/index/detail?id=${children[sid].id}`;
+      });
+    }else{
+      // ⚠️ 未编辑
+      el.classList.add('state-empty');
+      el.setAttribute('title', '✎ Click to edit');
+
+      el.addEventListener('click', ()=>{
+        // 跳到一个“新建子 SVG”页面（你后面可接 upload）
+        location.href = `${baseUrl}/index/detail?parentid=${parentId}&state=${sid}`;
+      });
+    }
+  });
+}
+
+render().catch(err=>{
+  document.getElementById('mapbox').innerHTML =
+    '<div style="color:red">'+err.message+'</div>';
+});
+</script>
+</body>
+</html>

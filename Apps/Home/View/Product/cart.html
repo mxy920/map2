@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>{$res.title}</title>
+<meta name="keywords" content="" />
+<meta name="description" content="" />
+<script type="text/javascript" src="__PUBLIC__/js/jquery-1.11.1.min.js"></script>
+<script type="text/javascript" src="__PUBLIC__/js/swiper.min.js"></script>
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/swiper.min.css">
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/css.css" />
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/bootstrap.min.css" />
+
+<link href="__PUBLIC__/css/swiper-bundle.min.css" rel="stylesheet" type="text/css">
+
+<script src="__PUBLIC__/js/swiper-bundle.min.js"></script>
+<style>
+@media screen {
+  /* 屏幕样式规则 */
+
+  @media (min-width: 992px) {
+   	.da_sub_nav{position: absolute;top:30px;left:50px;z-index: 99;background: #f6e3d5;}
+  }
+
+  @media (max-width: 992px) {
+  	.xiao_100{width:100%;}
+
+  }
+}
+</style>
+
+</head>
+<body>
+
+<include file="Public:top2" />
+
+
+<div class="body"  >
+	<div class="bg_f2"><div class="f_14 padt_10 container">Home > Cart</div></div>
+		<div class="container ">
+			<form id="fm1">
+				<table  style=" width: 100%;" class="mt_30 tbl_cart">
+					<tr class="bg_e">
+						<th style="width: 150px;"></th>
+						<th>Product</th>
+	<!-- 					<th>Type</th>
+						<th>Price</th> -->
+						<th>Quantity</th>
+						<th>Subtotal</th>
+						<th></th>
+					</tr>
+					<foreach name="lists" item="v" key="k">
+						<tr>
+							<td class="pad_10"><a href="{:U('Product/view',['id'=>$v['prod_id']])}"  style="color:#333;" >
+								<img style="max-width:100px;max-height: 100px;width:100%;" src="__ROOT__/Attached/{$v.thumbs}" class="dis_b" /></a></td>
+							<td class="f_14">{$v.title}<br />{$v.guige}<br />{$v.price} 
+								<input type="hidden" name="id[{$k}]" value="{$v.id}" />
+								<input type="hidden" value="{$v.price}" class="ipt_price" />
+							</td>
+	<!-- 						<td>{$v.guige}</td>
+							<td>${$v.price} </td> -->
+							<td>
+								<a href="#." class="f_28 reduce_click text-decoration-none" style="color: #333;">-</a>
+								<input class="border1 f_14  al_ct ipt_count" name="count[{$k}]"  value="{$v.count}" style="max-width: 40px;width: 100%;" />
+								<a href="#." class="f_20 plus_click  text-decoration-none" style="color: #333;">＋</a>
+							</td>
+							<td>$<span class="text_subtotal"></span> <input type="hidden" name="sub_total[{$k}]" class="ipt_subtotal" /></td>
+							<td><a href="#." class="f_30 clr_r del_cart_click  text-decoration-none" style="color:#333;" my_id="{$v.id}">×</a></td>
+						</tr>
+					</foreach>
+				</table>
+
+				<div class="dis_f jus_end mt_30">
+					<div class="clr_r f_30 "><span class="clr_9 f_16">Total:</span><span id="total_sum"></span></div>
+					<input type="submit" class="pad_1020 bg_r clr_f  border0 f_16 ml_40 pointer rad5" value="Proceed To Checkout">
+				</div>
+			</form>
+		</div>
+
+		<div class="pad_30"></div>
+	</div>
+	
+	
+</div>
+
+<script type="text/javascript">
+
+$('#fm1').submit(function(e){
+	e.preventDefault();
+	$.post('{:U("cartProceed")}', $('#fm1').serialize(), function(d){
+		console.log(d)
+		if(d.code==1){
+			location.href='{:U("cartConfirm")}';
+		}
+	},'json');
+});
+
+$('.del_cart_click').click(function(){
+	if(confirm('Delete item？')){
+		$.getJSON('{:U("delCart")}',{id:$(this).attr('my_id')}, function(d){
+			// alert(d.msg);
+			history.go(0);
+		});
+	}
+});
+
+
+
+function countPrice(){
+	var total = 0;
+	$('.ipt_price').each(function(k){
+		var subTotal =  $(this).val()*$('.ipt_count').eq(k).val()
+		console.log(subTotal)
+		// subTotal.toFixed(2)
+		subTotal = parseFloat(subTotal.toFixed(2));
+		$('.text_subtotal').eq(k).text(subTotal)
+		$('.ipt_subtotal').eq(k).val(subTotal)
+		total +=subTotal
+		$('#total_sum').text('$'+total)
+	});
+	console.log(total);
+}
+
+countPrice();
+
+
+
+	$('.reduce_click').click(function(){
+		if($(this).siblings('input').val()>1){
+			$(this).siblings('input').val(($(this).siblings('input').val()-1));
+			countPrice();
+		};
+	});
+
+	$('.plus_click').click(function(){
+		$(this).siblings('input').val(parseInt($(this).siblings('input').val())+1);
+		countPrice();
+	});
+</script>
+
+<include file="Public:footer" />
+
+<!-- <script src="__PUBLIC__/images/swiper.min.js"></script> -->
+<script src="__PUBLIC__/images/wow.min.js"></script>
+<script src="__PUBLIC__/images/index.js" id="js" page="home"></script>
+<script src="__PUBLIC__/images/Site_Common.js"  page="home"></script>
+
+
+
+
+
+
+
+</body></html>

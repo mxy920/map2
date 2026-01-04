@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html >
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>{$res.title}</title>
+<meta name="keywords" content="" />
+<meta name="description" content="" />
+<script type="text/javascript" src="__PUBLIC__/js/jquery-1.11.1.min.js"></script>
+<script type="text/javascript" src="__PUBLIC__/js/swiper.min.js"></script>
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/swiper.min.css">
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/css.css" />
+<link rel="stylesheet" type="text/css" href="__PUBLIC__/css/bootstrap.min.css" />
+
+<link href="__PUBLIC__/css/swiper-bundle.min.css" rel="stylesheet" type="text/css">
+
+<script src="__PUBLIC__/js/swiper-bundle.min.js"></script>
+<style>
+@media screen {
+  /* 屏幕样式规则 */
+
+  @media (min-width: 992px) {
+   	.da_sub_nav{position: absolute;top:30px;left:50px;z-index: 99;background: #f6e3d5;}
+  }
+
+  @media (max-width: 992px) {
+  	.xiao_100{width:100%;}
+
+  }
+}
+</style>
+
+<style>
+.tbl_can td{border:1px solid #ccc;padding:10px;}
+
+.mySwiper {
+	height: 140px;
+	box-sizing: border-box;
+	padding: 10px 0;
+}
+
+.mySwiper .swiper-slide {
+	opacity: 0.4;
+}
+
+.mySwiper .swiper-slide-thumb-active {
+	opacity: 1;
+}
+
+.swiper-slide img {
+	display: block;
+	width: 115px;
+	height: 115px;
+	object-fit: cover;
+}
+.gallery-thumbs .swiper-slide-active {
+opacity: 1;
+}
+</style>
+
+</head>
+
+<body style="background: #f7f7f7;">
+
+	<include file="Public:top2" />
+
+
+	
+	
+
+
+	<div class="container overh" style="padding:0;max-width:1200px;margin:0 auto;">
+		<div class="f_14 mt_20">
+			<a href="{:U('Index/index')}" style="color:#333;">Home</a> > <a  style="color:#333;" href="{:U('Product/index')}">Products</a>
+				> {$nav_view} {$res.title}
+		</div>
+
+		<div class="bg_f mt_20 row">
+			
+			<div class="col-12 col-lg-5" >
+				<div  class="swiper mySwiper2">
+					<div class="swiper-wrapper">
+						<foreach name="res['thumbs']" item="v">
+							<div class="swiper-slide">
+								<img src="__ROOT__/Attached/{$v.thumbs}" style="width:100%;max-width: 520px;max-height:520px;height: 100%; " />
+							</div>
+						</foreach>
+					
+					</div>
+					<div class="swiper-button-next"></div>
+					<div class="swiper-button-prev"></div>
+				</div>
+				<div thumbsSlider="" class="swiper mySwiper">
+					<div class="swiper-wrapper">
+						<foreach name="res['thumbs']" item="v">
+							<div class="swiper-slide">
+								<img src="__ROOT__/Attached/{$v.thumbs}" />
+							</div>
+						</foreach>
+					</div>
+				</div>
+
+				<script>
+							var swiper = new Swiper(".mySwiper", {
+								loop: true,
+								spaceBetween: 10,
+								slidesPerView: 4,
+								freeMode: true,
+								watchSlidesProgress: true,
+							});
+							var swiper2 = new Swiper(".mySwiper2", {
+								loop: true,
+								spaceBetween: 10,
+								navigation: {
+									nextEl: ".swiper-button-next",
+									prevEl: ".swiper-button-prev",
+								},
+								thumbs: {
+									swiper: swiper,
+								},
+							});
+						</script>
+			</div>
+
+			<div class="col-12 col-lg-7">
+				<div class="padl_20">
+					<div class="f_30 borderbot1 padt_20">{$res.title}</div>
+					<div class="f_14 mt_20">{$res.summary|str_replace=PHP_EOL,'<br />',###}</div>
+					<div class="f_32 clr_r mt_20">$<span class="guige_price">{$guige[0]['guige_price']}</span></div>
+					<div class="dis_f ali_ct f_14 mt_10 flex_w guige_box">
+						<foreach name="guige" item="v" key="k">
+							<if condition="$k eq 0">
+								<div class="pointer border1 rad5  f_14 pad_10 mr_10 clr_f bg_b mt_10" 
+									myPrice="{$v.guige_price}" guige_text="{$v.guige_text}" img_url="{$v.img_url}">{$v.guige_text}</div>
+							<else />
+								<div class="pointer border1 rad5  f_14 pad_10 mr_10 mt_10" 
+									myPrice="{$v.guige_price}" guige_text="{$v.guige_text}" img_url="{$v.img_url}">{$v.guige_text}</div>
+							</if>
+						</foreach>
+					</div>
+					
+					<div class="dis_f ali_ct mt_20">
+						<div class="pad_1020 rad_5 f_14 clr_f bg_r pointer dis_f ali_ct add_cart_click">
+							<img src="__PUBLIC__/images/zjl/cart.png" /> <div class="ml_10">Add to cart</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>	
+
+
+<form id="fm1">
+	<input type="hidden" name="title" id="title" value="{$res.title}" />
+	<input type="hidden" name="prod_id" id="prod_id" value="{$res.id}" />
+	<input type="hidden" name="thumbs" id="thumbs" value="{$res.pic}" />
+	<input type="hidden" name="guige" id="guige"  value="{$guige[0]['guige_text']}" />
+	<input type="hidden" name="price" id="price" value="{$guige[0]['guige_price']}" />
+	<input type="hidden" name="thumbs" id="img_url" value="{$guige[0]['img_url']}" />
+</form>
+
+
+	<script type="text/javascript">
+	$('.add_cart_click').click(function(){
+		$.post('{:U("Product/addCart")}', $('#fm1').serialize(), function(d){
+			console.log(d)
+			if(d.code==1){
+				location.href='{:U("Product/cart")}';
+			}
+		},'json');
+	});
+
+		$('.guige_box>div').click(function(){
+			$('.guige_price').text($(this).attr('myPrice'));
+			$('#guige').val($(this).attr('guige_text'));
+			$('#price').val($(this).attr('myPrice'));
+			$('#img_url').val($(this).attr('img_url'));
+
+			$(this).addClass('bg_b clr_f');
+			$(this).siblings().removeClass('bg_b clr_f');
+		});
+	</script>
+		<div class="bg_f mt_30 padl_20">
+			<div class="row" style="margin:0;">
+				<div class="col-12 col-lg-9" style="padding:20px 20px 20px 0;">
+					{$res.content}
+				</div>
+
+				<div class="col-12 col-lg-3"  style="padding-right: 0;">
+					<foreach name="layer1" item="v">
+						<div class="dis_f mt_20   ">
+							<a href="{:U('Product/view',['id'=>$v['id']])}">
+								<img src="__ROOT__/Attached/{$v.pic}" class="dis_b" style="width: 100%;max-width: 90px;" />
+							</a>
+							<div class="f_14 ml_15   overh flex1">
+								<div class=" f_wei ellipsis1 ">{$v.title}</div>
+								<div class="dis_f ali_ct mt_10">Price: <div class="f_wei f_18">${$v.price}</div></div>
+								<div class="dis_f  ali_ct  mt_10 jus_bt">
+									<a style="background: #1066e6;padding:2px 10px;border-radius: 3px;color: #fff;" 
+										class="dis_b  f_12 text-decoration-none " href="{:U('Product/view',['id'=>$v['id']])}">View</a>
+									<div style="color: #1066e6;">Need Login</div>
+								</div>
+							</div>
+						</div>
+					</foreach>
+
+					<div class="pad_20"></div>
+
+
+				</div>
+			</div>
+		</div>
+
+
+	</div>
+
+	<div class="padt_40"></div>
+	<include file="Public:footer" />
+
+
+
+</body>
+
+
+</html>
